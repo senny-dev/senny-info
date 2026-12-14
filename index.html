@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>仙人（sennin_sugar） – sorachat・仙人アカウント</title>
+    <title>sennin_sugar – sorachat・仙人アカウント</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -221,7 +221,7 @@
                 <a href="#home" class="brand-wordmark text-google-textSecondary hover:text-google-textPrimary transition-colors select-none py-2">senny</a>
             </div>
             <div class="header-right flex items-center justify-end gap-1.5 sm:gap-3">
-                <a href="https://senny-info.onrender.com" class="md-ripple btn-lift pulse-cta hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-google-blue text-white hover:bg-google-blueHover text-sm font-medium shrink-0">
+                <a href="#open-sorachat" data-open-sorachat class="md-ripple btn-lift pulse-cta hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-google-blue text-white hover:bg-google-blueHover text-sm font-medium shrink-0">
                     <span class="material-symbols-outlined text-[18px]">forum</span>
                     <span data-i18n="ctaOpen">sorachat を開く</span>
                 </a>
@@ -261,11 +261,11 @@
             <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-20">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                     <div class="lg:col-span-7 space-y-5 hero-stagger">
-                        <p class="text-sm font-medium text-google-blue tracking-wide" data-i18n="heroEyebrow">仙人（sennin_sugar）のサービス</p>
+                        <p class="text-sm font-medium text-google-blue tracking-wide" data-i18n="heroEyebrow">sennin_sugarのサービス</p>
                         <h1 class="text-3xl sm:text-4xl lg:text-[48px] font-normal text-google-textPrimary tracking-tight leading-[1.2]" data-i18n="heroTitle">つながるための、シンプルなサービスを。</h1>
                         <p class="text-base sm:text-lg text-google-textSecondary leading-relaxed max-w-2xl" data-i18n="heroSubtitle">校内チャット「sorachat」と、OAuth 2.0 に対応したアカウントサービス「仙人アカウント」を開発しています。</p>
                         <div class="pt-2 flex flex-wrap items-center gap-3">
-                            <a href="https://senny-info.onrender.com" class="md-ripple btn-lift cta-shine inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-google-blue text-white hover:bg-google-blueHover shadow-sm text-sm font-medium">
+                            <a href="#open-sorachat" data-open-sorachat class="md-ripple btn-lift cta-shine inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-google-blue text-white hover:bg-google-blueHover shadow-sm text-sm font-medium">
                                 <span data-i18n="ctaOpen">sorachat を開く</span>
                                 <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
                             </a>
@@ -326,16 +326,7 @@
                     </div>
                     <a href="#news" class="text-sm font-medium text-google-blue hover:underline shrink-0" data-i18n="newsMore">すべて見る</a>
                 </div>
-                <ul class="divide-y divide-google-border rounded-2xl bg-white border border-google-border overflow-hidden">
-                    <li class="row-hover p-5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
-                        <time class="text-sm text-google-textSecondary shrink-0 sm:w-28" datetime="2026-12-14">2026.12.14</time>
-                        <span class="text-sm font-medium text-google-textPrimary" data-i18n="news1T">利用規約 v2.1 を公開しました</span>
-                    </li>
-                    <li class="row-hover p-5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
-                        <time class="text-sm text-google-textSecondary shrink-0 sm:w-28" datetime="2026-09-01">2026.09.01</time>
-                        <span class="text-sm font-medium text-google-textPrimary" data-i18n="news2T">sorachat に画像アップロード機能を追加しました</span>
-                    </li>
-                </ul>
+                <ul id="home-news" class="divide-y divide-google-border rounded-2xl bg-white border border-google-border overflow-hidden"></ul>
             </div>
         </section>
     </div>
@@ -352,7 +343,7 @@
                         <h1 class="text-3xl sm:text-4xl lg:text-[44px] font-normal text-google-textPrimary tracking-tight leading-[1.2]">sorachat</h1>
                         <p class="text-base sm:text-lg text-google-textSecondary leading-relaxed max-w-2xl" data-i18n="scLead">同じ学校の生徒同士が、連絡・雑談・情報交換を気軽にできるシンプルなWebチャットサービスです。本名や学籍番号は不要で、最小限の登録だけで始められます。</p>
                         <div class="pt-2">
-                            <a href="https://senny-info.onrender.com" class="md-ripple btn-lift cta-shine inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-google-blue text-white hover:bg-google-blueHover shadow-sm text-sm font-medium">
+                            <a href="#open-sorachat" data-open-sorachat class="md-ripple btn-lift cta-shine inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-google-blue text-white hover:bg-google-blueHover shadow-sm text-sm font-medium">
                                 <span data-i18n="ctaOpen">sorachat を開く</span>
                                 <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
                             </a>
@@ -420,11 +411,11 @@
                     <li data-i18n="rule3">詳細は利用規約・プライバシー ポリシーをご確認ください</li>
                 </ul>
                 <div class="flex flex-wrap gap-3 pt-1">
-                    <a href="https://senny-info.onrender.com" class="text-sm font-medium text-google-blue hover:underline" data-i18n="linkTerms">利用規約</a>
+                    <a href="/rules.html#terms" class="text-sm font-medium text-google-blue hover:underline" data-i18n="linkTerms">利用規約</a>
                     <span class="text-google-border">|</span>
-                    <a href="https://senny-info.onrender.com" class="text-sm font-medium text-google-blue hover:underline" data-i18n="linkFaq">よくある質問</a>
+                    <a href="/rules.html#overview" class="text-sm font-medium text-google-blue hover:underline" data-i18n="linkFaq">よくある質問</a>
                     <span class="text-google-border">|</span>
-                    <a href="https://senny-info.onrender.com" class="text-sm font-medium text-google-blue hover:underline" data-i18n="linkPrivacy">プライバシー ポリシー</a>
+                    <a href="/rules.html#termsprivacy" class="text-sm font-medium text-google-blue hover:underline" data-i18n="linkPrivacy">プライバシー ポリシー</a>
                 </div>
             </div>
         </section>
@@ -438,9 +429,9 @@
             <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                     <div class="lg:col-span-7 space-y-5 hero-stagger">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-google-blueLight text-google-blueText text-xs font-medium" data-i18n="acBadge">開発中</div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-google-blueLight text-google-blueText text-xs font-medium" data-i18n="acBadge">OAuth 2.0 対応</div>
                         <h1 class="text-3xl sm:text-4xl lg:text-[44px] font-normal text-google-textPrimary tracking-tight leading-[1.2]" data-i18n="navAccount">仙人アカウント</h1>
-                        <p class="text-base sm:text-lg text-google-textSecondary leading-relaxed max-w-2xl" data-i18n="acLead">OAuth 2.0 に対応したアカウントサービスです。一つの仙人アカウントで、対応するサービスにログインできるようにすることを目指しています。</p>
+                        <p class="text-base sm:text-lg text-google-textSecondary leading-relaxed max-w-2xl" data-i18n="acLead">OAuth 2.0 に対応したアカウントサービスです。一つの仙人アカウントで、対応するサービスにログインできます。</p>
                         <div class="pt-2 flex flex-wrap gap-3">
                             <a href="#contact" class="md-ripple btn-lift inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-google-blue text-white hover:bg-google-blueHover shadow-sm text-sm font-medium">
                                 <span data-i18n="acBtnContact">開発についてのお問い合わせ</span>
@@ -473,7 +464,7 @@
                     <div class="card-lift rounded-2xl border border-google-border p-5 bg-white space-y-2.5">
                         <div class="icon-bubble w-10 h-10 rounded-full bg-google-blueLight text-google-blue flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">key</span></div>
                         <h3 class="text-base font-medium text-google-textPrimary" data-i18n="ac1T">OAuth 2.0 対応</h3>
-                        <p class="text-sm text-google-textSecondary leading-relaxed" data-i18n="ac1D">業界標準の OAuth 2.0 認可フロー（認可コードフロー＋PKCE）に対応する予定です。</p>
+                        <p class="text-sm text-google-textSecondary leading-relaxed" data-i18n="ac1D">業界標準の OAuth 2.0 に対応しています。</p>
                     </div>
                     <div class="card-lift rounded-2xl border border-google-border p-5 bg-white space-y-2.5">
                         <div class="icon-bubble w-10 h-10 rounded-full bg-[#e6f4ea] text-google-green flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">tune</span></div>
@@ -483,13 +474,13 @@
                     <div class="card-lift rounded-2xl border border-google-border p-5 bg-white space-y-2.5">
                         <div class="icon-bubble w-10 h-10 rounded-full bg-google-redLight text-google-red flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">manage_accounts</span></div>
                         <h3 class="text-base font-medium text-google-textPrimary" data-i18n="ac3T">連携の管理</h3>
-                        <p class="text-sm text-google-textSecondary leading-relaxed" data-i18n="ac3D">どのサービスに連携しているかを一覧で確認し、いつでも連携を取り消せるようにする予定です。</p>
+                        <p class="text-sm text-google-textSecondary leading-relaxed" data-i18n="ac3D">連携しているサービスを一覧で確認し、いつでも連携を取り消せます。</p>
                     </div>
                 </div>
             </div>
 
             <div class="space-y-4">
-                <h2 class="text-2xl sm:text-[28px] font-normal text-google-textPrimary tracking-tight" data-i18n="flowTitle">ログインの流れ（予定）</h2>
+                <h2 class="text-2xl sm:text-[28px] font-normal text-google-textPrimary tracking-tight" data-i18n="flowTitle">ログインの流れ</h2>
                 <ol class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
                     <li class="card-lift rounded-2xl border border-google-border p-5 bg-white"><span class="block text-google-blue font-medium mb-1">01</span><span class="text-google-textSecondary leading-relaxed" data-i18n="flow1">連携先のサービスで「仙人アカウントでログイン」を選択</span></li>
                     <li class="card-lift rounded-2xl border border-google-border p-5 bg-white"><span class="block text-google-blue font-medium mb-1">02</span><span class="text-google-textSecondary leading-relaxed" data-i18n="flow2">仙人アカウントの画面で、共有する内容を確認して許可</span></li>
@@ -499,8 +490,8 @@
 
             <div class="rounded-3xl bg-google-surface border border-google-border/80 p-6 sm:p-8 space-y-3">
                 <h2 class="text-xl font-medium text-google-textPrimary" data-i18n="devTitle">開発者の方へ</h2>
-                <p class="text-sm text-google-textSecondary leading-relaxed" data-i18n="devD">仙人アカウントとの連携を希望するサービスの方は、お問い合わせください。提供開始時期や連携の条件は、開発の進行に合わせて随時お知らせします。</p>
-                <a href="#contact" class="inline-flex items-center gap-1.5 text-sm font-medium text-google-blue hover:underline" data-i18n="devBtn" class="x">連携について問い合わせる</span> <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+                <p class="text-sm text-google-textSecondary leading-relaxed" data-i18n="devD">仙人アカウントとの連携を希望するサービスの方は、お問い合わせください。連携の条件は、お問い合わせの際にご案内します。</p>
+                <a href="#contact" class="inline-flex items-center gap-1.5 text-sm font-medium text-google-blue hover:underline" ><span data-i18n="devBtn">連携について問い合わせる</span> <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
             </div>
         </section>
     </div>
@@ -514,40 +505,14 @@
                 <p class="text-sm font-medium text-google-blue" data-i18n="newsEyebrow">お知らせ</p>
                 <h1 class="text-3xl sm:text-4xl font-normal text-google-textPrimary tracking-tight" data-i18n="newsTitle">ニュース</h1>
             </div>
-            <ul class="divide-y divide-google-border rounded-2xl bg-white border border-google-border overflow-hidden">
-                <li class="row-hover reveal p-5 sm:p-6 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6">
-                    <time class="text-sm text-google-textSecondary shrink-0 sm:w-28" datetime="2026-12-14">2026.12.14</time>
-                    <div class="space-y-1">
-                        <span class="inline-block px-2 py-0.5 rounded-full bg-google-blueLight text-google-blueText text-xs font-medium" data-i18n="newsTag1">規約改定</span>
-                        <h2 class="text-base font-medium text-google-textPrimary" data-i18n="news1T">利用規約 v2.1 を公開しました</h2>
-                        <p class="text-sm text-google-textSecondary leading-relaxed" data-i18n="news1D">利用者非管理（信頼ベース）の方針を明記し、外部漏洩時のアカウント停止基準を整理しました。</p>
-                    </div>
-                </li>
-                <li class="row-hover reveal p-5 sm:p-6 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6">
-                    <time class="text-sm text-google-textSecondary shrink-0 sm:w-28" datetime="2026-09-01">2026.09.01</time>
-                    <div class="space-y-1">
-                        <span class="inline-block px-2 py-0.5 rounded-full bg-[#e6f4ea] text-google-green text-xs font-medium" data-i18n="newsTag2">機能追加</span>
-                        <h2 class="text-base font-medium text-google-textPrimary" data-i18n="news2T">sorachat に画像アップロード機能を追加しました</h2>
-                        <p class="text-sm text-google-textSecondary leading-relaxed" data-i18n="news2D">チャットに画像を送れるようになりました。外部への転載禁止も明確化しています。</p>
-                    </div>
-                </li>
-                <li class="row-hover reveal p-5 sm:p-6 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6">
-                    <time class="text-sm text-google-textSecondary shrink-0 sm:w-28" datetime="2026-04-10">2026.04.10</time>
-                    <div class="space-y-1">
-                        <span class="inline-block px-2 py-0.5 rounded-full bg-google-redLight text-google-red text-xs font-medium" data-i18n="newsTag3">リリース</span>
-                        <h2 class="text-base font-medium text-google-textPrimary" data-i18n="news3T">sorachat を公開しました</h2>
-                        <p class="text-sm text-google-textSecondary leading-relaxed" data-i18n="news3D">校内向けチャットサイト sorachat の提供を開始しました。</p>
-                    </div>
-                </li>
-                <li class="row-hover reveal p-5 sm:p-6 flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6">
-                    <time class="text-sm text-google-textSecondary shrink-0 sm:w-28" data-i18n="newsDate4">開発中</time>
-                    <div class="space-y-1">
-                        <span class="inline-block px-2 py-0.5 rounded-full bg-google-surface text-google-textSecondary text-xs font-medium border border-google-border" data-i18n="newsTag4">開発</span>
-                        <h2 class="text-base font-medium text-google-textPrimary" data-i18n="news4T">仙人アカウント（OAuth 2.0 対応）を開発中</h2>
-                        <p class="text-sm text-google-textSecondary leading-relaxed" data-i18n="news4D">複数のサービスで使えるアカウントサービスの開発を進めています。</p>
-                    </div>
-                </li>
-            </ul>
+            <div id="news-list-wrap">
+                <ul id="news-list" class="divide-y divide-google-border rounded-2xl bg-white border border-google-border overflow-hidden"></ul>
+                <p id="news-status" class="text-sm text-google-textSecondary py-4"></p>
+            </div>
+            <div id="newsdetail-wrap" class="hidden space-y-6">
+                <a href="#news" class="inline-flex items-center gap-1.5 text-sm font-medium text-google-blue hover:underline"><span class="material-symbols-outlined text-[18px]">arrow_back</span><span data-i18n="newsBack">ニュース一覧に戻る</span></a>
+                <article id="newsdetail" class="space-y-4"></article>
+            </div>
         </section>
     </div>
 
@@ -558,14 +523,14 @@
         <section class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16 space-y-8">
             <div class="space-y-3 hero-stagger">
                 <p class="text-sm font-medium text-google-blue" data-i18n="crEyebrow">製作者情報</p>
-                <h1 class="text-3xl sm:text-4xl font-normal text-google-textPrimary tracking-tight" data-i18n="crTitle">仙人（sennin_sugar）について</h1>
-                <p class="text-base text-google-textSecondary leading-relaxed max-w-3xl" data-i18n="crLead">仙人（sennin_sugar）は個人の開発者です。学生生活の「ちょっとした連絡」や「雑談」を気軽にできる場所として sorachat を、また、複数のサービスで使えるアカウントとして仙人アカウントを開発しています。</p>
+                <h1 class="text-3xl sm:text-4xl font-normal text-google-textPrimary tracking-tight" data-i18n="crTitle">sennin_sugarについて</h1>
+                <p class="text-base text-google-textSecondary leading-relaxed max-w-3xl" data-i18n="crLead">sennin_sugarは個人の開発者です。学生生活の「ちょっとした連絡」や「雑談」を気軽にできる場所として sorachat を、また、複数のサービスで使えるアカウントとして仙人アカウントを開発しています。</p>
             </div>
             <dl class="reveal grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-x-6 divide-y divide-google-border border-y border-google-border text-sm">
                 <dt class="py-4 text-google-textSecondary" data-i18n="coName">名称</dt>
-                <dd class="py-4 text-google-textPrimary" data-i18n="coNameV">仙人（sennin_sugar）／ 個人開発者</dd>
+                <dd class="py-4 text-google-textPrimary" data-i18n="coNameV">sennin_sugar／ 個人開発者</dd>
                 <dt class="py-4 text-google-textSecondary" data-i18n="coServices">提供サービス</dt>
-                <dd class="py-4 text-google-textPrimary" data-i18n="coServicesV">sorachat（校内向けWebチャット）／ 仙人アカウント（開発中）</dd>
+                <dd class="py-4 text-google-textPrimary" data-i18n="coServicesV">sorachat（校内向けWebチャット）／ 仙人アカウント（OAuth 2.0 対応）</dd>
                 <dt class="py-4 text-google-textSecondary" data-i18n="coMission">理念</dt>
                 <dd class="py-4 text-google-textPrimary" data-i18n="coMissionV">個人情報に頼らず、信頼とマナーで支え合う場所をつくる</dd>
                 <dt class="py-4 text-google-textSecondary" data-i18n="coContact">連絡先</dt>
@@ -574,11 +539,11 @@
             <div class="reveal space-y-3">
                 <h2 class="text-lg font-medium text-google-textPrimary" data-i18n="linksTitle">規約・ポリシー</h2>
                 <div class="flex flex-wrap gap-3">
-                    <a href="https://senny-info.onrender.com" class="text-sm font-medium text-google-blue hover:underline" data-i18n="linkTerms">利用規約</a>
+                    <a href="/rules.html#terms" class="text-sm font-medium text-google-blue hover:underline" data-i18n="linkTerms">利用規約</a>
                     <span class="text-google-border">|</span>
-                    <a href="https://senny-info.onrender.com" class="text-sm font-medium text-google-blue hover:underline" data-i18n="linkFaq">よくある質問</a>
+                    <a href="/rules.html#overview" class="text-sm font-medium text-google-blue hover:underline" data-i18n="linkFaq">よくある質問</a>
                     <span class="text-google-border">|</span>
-                    <a href="https://senny-info.onrender.com" class="text-sm font-medium text-google-blue hover:underline" data-i18n="linkPrivacy">プライバシー ポリシー</a>
+                    <a href="/rules.html#termsprivacy" class="text-sm font-medium text-google-blue hover:underline" data-i18n="linkPrivacy">プライバシー ポリシー</a>
                 </div>
             </div>
         </section>
@@ -647,7 +612,7 @@
                     <a href="#news" class="hover:text-google-textPrimary transition-colors" data-i18n="navNews">ニュース</a>
                     <a href="#creator" class="hover:text-google-textPrimary transition-colors" data-i18n="navCreator">製作者情報</a>
                     <a href="#contact" class="hover:text-google-textPrimary transition-colors" data-i18n="navContact">お問い合わせ</a>
-                    <a href="https://senny-info.onrender.com" class="hover:text-google-textPrimary transition-colors" data-i18n="linkTerms">利用規約</a>
+                    <a href="/rules.html#terms" class="hover:text-google-textPrimary transition-colors" data-i18n="linkTerms">利用規約</a>
                 </div>
                 <div class="relative" id="footer-lang-dropdown">
                     <button id="footer-lang-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" class="md-ripple inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-google-border bg-white hover:bg-google-surfaceHover text-sm font-medium text-google-textPrimary transition-colors">
@@ -665,6 +630,20 @@
         </div>
     </footer>
 
+    <!-- Link chooser for "sorachat を開く" -->
+    <div id="chooser-modal" role="dialog" aria-modal="true" aria-labelledby="chooser-title" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/35 backdrop-blur-[1px]">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-dialog border border-google-border">
+            <h3 id="chooser-title" class="text-xl font-medium text-google-textPrimary mb-1.5" data-i18n="chooserTitle">現在利用できるリンク</h3>
+            <p class="text-sm text-google-textSecondary mb-4" data-i18n="chooserDesc">利用したいリンクを選んで「進む」を押してください。</p>
+            <ul id="chooser-list" class="space-y-2 max-h-72 overflow-y-auto"></ul>
+            <p id="chooser-status" class="text-sm text-google-textSecondary mt-2"></p>
+            <div class="mt-5 flex justify-end gap-2.5">
+                <button id="chooser-cancel" type="button" class="px-4 py-2.5 rounded-full text-google-textSecondary hover:bg-google-surfaceHover text-sm font-medium transition-colors" data-i18n="chooserCancel">キャンセル</button>
+                <button id="chooser-go" type="button" disabled class="px-5 py-2.5 rounded-full bg-google-blue text-white hover:bg-google-blueHover text-sm font-medium transition-colors disabled:opacity-40 disabled:cursor-not-allowed" data-i18n="chooserGo">進む</button>
+            </div>
+        </div>
+    </div>
+
     <div id="snackbar" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#323232] text-white text-sm px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 toast-hidden transition-all duration-200 max-w-[90vw]">
         <span id="snackbar-text"></span>
     </div>
@@ -681,7 +660,7 @@
                 langMenuTitle: '表示言語を選択', ctaOpen: 'sorachat を開く', more: '詳しく見る',
                 navHome: 'ホーム', navSorachat: 'sorachat', navAccount: '仙人アカウント', navNews: 'ニュース', navCreator: '製作者情報', navContact: 'お問い合わせ',
                 titleHome: 'ホーム', titleSorachat: 'sorachat', titleAccount: '仙人アカウント', titleNews: 'ニュース', titleCreator: '製作者情報', titleContact: 'お問い合わせ',
-                heroEyebrow: '仙人（sennin_sugar）のサービス', heroTitle: 'つながるための、シンプルなサービスを。', heroSubtitle: '校内チャット「sorachat」と、OAuth 2.0 に対応したアカウントサービス「仙人アカウント」を開発しています。', btnAccount: '仙人アカウントを見る',
+                heroEyebrow: 'sennin_sugarのサービス', heroTitle: 'つながるための、シンプルなサービスを。', heroSubtitle: '校内チャット「sorachat」と、OAuth 2.0 に対応したアカウントサービス「仙人アカウント」を開発しています。', btnAccount: '仙人アカウントを見る',
                 svcEyebrow: 'サービス', svcTitle: '提供しているサービス', svcSorachatD: '同じ学校の生徒同士が連絡・雑談・情報交換をするための校内限定チャットサービスです。', svcAccountD: 'OAuth 2.0 に対応したアカウントサービスです。対応するサービスに、一つのアカウントでログインできるようにします。',
                 newsEyebrow: 'お知らせ', newsTitle: 'ニュース', newsMore: 'すべて見る', news1T: '利用規約 v2.1 を公開しました', news2T: 'sorachat に画像アップロード機能を追加しました',
                 scEyebrow: 'サービス紹介', scLead: '同じ学校の生徒同士が、連絡・雑談・情報交換を気軽にできるシンプルなWebチャットサービスです。本名や学籍番号は不要で、最小限の登録だけで始められます。', scFeatTitle: '特徴',
@@ -690,13 +669,12 @@
                 howTitle: 'ご利用の流れ', step1: 'ニックネームとパスワードでアカウントを作成', step2: '利用規約とプライバシー ポリシーに同意', step3: 'チャットルームで同じ学校の仲間と会話',
                 ruleTitle: '主なルール', rule1: 'URL・チャット画面の外部共有は禁止（違反時は垢バン対象）', rule2: '誹謗中傷・スパム・なりすましは禁止', rule3: '詳細は利用規約・プライバシー ポリシーをご確認ください',
                 linkTerms: '利用規約', linkFaq: 'よくある質問', linkPrivacy: 'プライバシー ポリシー',
-                acBadge: '開発中', acLead: 'OAuth 2.0 に対応したアカウントサービスです。一つの仙人アカウントで、対応するサービスにログインできるようにすることを目指しています。', acBtnContact: '開発についてのお問い合わせ',
-                acFeatTitle: '特徴', ac1T: 'OAuth 2.0 対応', ac1D: '業界標準の OAuth 2.0 認可フロー（認可コードフロー＋PKCE）に対応する予定です。', ac2T: '必要な情報だけを共有', ac2D: '連携先に渡す情報は、スコープ（許可範囲）単位で、ユーザーが確認したうえで決まります。', ac3T: '連携の管理', ac3D: 'どのサービスに連携しているかを一覧で確認し、いつでも連携を取り消せるようにする予定です。',
-                flowTitle: 'ログインの流れ（予定）', flow1: '連携先のサービスで「仙人アカウントでログイン」を選択', flow2: '仙人アカウントの画面で、共有する内容を確認して許可', flow3: '連携先に戻り、ログイン完了',
-                devTitle: '開発者の方へ', devD: '仙人アカウントとの連携を希望するサービスの方は、お問い合わせください。提供開始時期や連携の条件は、開発の進行に合わせて随時お知らせします。', devBtn: '連携について問い合わせる',
-                newsTag1: '規約改定', news1D: '利用者非管理（信頼ベース）の方針を明記し、外部漏洩時のアカウント停止基準を整理しました。', newsTag2: '機能追加', news2D: 'チャットに画像を送れるようになりました。外部への転載禁止も明確化しています。', newsTag3: 'リリース', news3T: 'sorachat を公開しました', news3D: '校内向けチャットサイト sorachat の提供を開始しました。', news3D2: '', newsDate4: '開発中', newsTag4: '開発', news4T: '仙人アカウント（OAuth 2.0 対応）を開発中', news4D: '複数のサービスで使えるアカウントサービスの開発を進めています。',
-                crEyebrow: '製作者情報', crTitle: '仙人（sennin_sugar）について', crLead: '仙人（sennin_sugar）は個人の開発者です。学生生活の「ちょっとした連絡」や「雑談」を気軽にできる場所として sorachat を、また、複数のサービスで使えるアカウントとして仙人アカウントを開発しています。',
-                coName: '名称', coNameV: '仙人（sennin_sugar）／ 個人開発者', coServices: '提供サービス', coServicesV: 'sorachat（校内向けWebチャット）／ 仙人アカウント（開発中）', coMission: '理念', coMissionV: '個人情報に頼らず、信頼とマナーで支え合う場所をつくる', coContact: '連絡先', linksTitle: '規約・ポリシー',
+                acLead: 'OAuth 2.0 に対応したアカウントサービスです。一つの仙人アカウントで、対応するサービスにログインできます。', acBtnContact: '開発についてのお問い合わせ',
+                acFeatTitle: '特徴', ac1T: 'OAuth 2.0 対応', ac1D: '業界標準の OAuth 2.0 に対応しています。', ac2T: '必要な情報だけを共有', ac2D: '連携先に渡す情報は、スコープ（許可範囲）単位で、ユーザーが確認したうえで決まります。', ac3T: '連携の管理', ac3D: '連携しているサービスを一覧で確認し、いつでも連携を取り消せます。',
+                flowTitle: 'ログインの流れ', flow1: '連携先のサービスで「仙人アカウントでログイン」を選択', flow2: '仙人アカウントの画面で、共有する内容を確認して許可', flow3: '連携先に戻り、ログイン完了',
+                devTitle: '開発者の方へ', devD: '仙人アカウントとの連携を希望するサービスの方は、お問い合わせください。連携の条件は、お問い合わせの際にご案内します。', devBtn: '連携について問い合わせる',
+                newsTag1: '規約改定', news1D: '利用者非管理（信頼ベース）の方針を明記し、外部漏洩時のアカウント停止基準を整理しました。', newsTag2: '機能追加', news2D: 'チャットに画像を送れるようになりました。外部への転載禁止も明確化しています。', newsTag3: 'リリース', news3T: 'sorachat を公開しました', news3D: '校内向けチャットサイト sorachat の提供を開始しました。', crEyebrow: '製作者情報', crTitle: 'sennin_sugarについて', crLead: 'sennin_sugarは個人の開発者です。学生生活の「ちょっとした連絡」や「雑談」を気軽にできる場所として sorachat を、また、複数のサービスで使えるアカウントとして仙人アカウントを開発しています。',
+                coName: '名称', coNameV: 'sennin_sugar／ 個人開発者', coServices: '提供サービス', coServicesV: 'sorachat（校内向けWebチャット）／ 仙人アカウント（OAuth 2.0 対応）', coMission: '理念', coMissionV: '個人情報に頼らず、信頼とマナーで支え合う場所をつくる', coContact: '連絡先', linksTitle: '規約・ポリシー',
                 ctEyebrow: 'お問い合わせ', ctTitle: 'ご質問・不具合報告はこちら', ctLead: '不具合報告、ご質問、外部漏洩・迷惑行為の通報、仙人アカウントとの連携のご相談などは、以下のメールアドレスまたは sorachat 内のユーザー名までご連絡ください。', cMailLabel: 'メール', cMailDesc: 'ログインできない場合や、スクリーンショットを添えて報告したい場合はこちらへ。', cMailBtn: 'メールを作成する', cCopy: 'コピー', cUserLabel: 'sorachat ユーザー名', cUserDesc: 'sorachat にログイン中の方は、ダイレクトメッセージでユーザー名「sennin_sugar」宛にご連絡いただけます。', cCopyUser: 'ユーザー名をコピー', cNote: '※ 個人開発のため、返信までにお時間をいただく場合があります。',
                 copyright: '© sennin_sugar', copied: 'をクリップボードにコピーしました', copyFail: 'コピーに失敗しました', langToast: '表示言語を「{lang}」に切り替えました'
             },
@@ -714,13 +692,12 @@
                 howTitle: 'How to get started', step1: 'Create an account with a nickname and password', step2: 'Agree to the Terms and Privacy Policy', step3: 'Chat with schoolmates in chat rooms',
                 ruleTitle: 'Main rules', rule1: 'Sharing URLs or chat screens outside is prohibited (account suspension applies)', rule2: 'Harassment, spam and impersonation are prohibited', rule3: 'See the Terms and Privacy Policy for details',
                 linkTerms: 'Terms of Service', linkFaq: 'FAQ', linkPrivacy: 'Privacy Policy',
-                acBadge: 'In development', acLead: 'An account service supporting OAuth 2.0. We aim to let one Sennin Account sign you in to supported services.', acBtnContact: 'Ask about development',
-                acFeatTitle: 'Features', ac1T: 'OAuth 2.0 support', ac1D: 'Planned to support the industry-standard OAuth 2.0 authorization code flow with PKCE.', ac2T: 'Share only what is needed', ac2D: 'Information shared with connected services is decided per scope, after the user reviews it.', ac3T: 'Manage connections', ac3D: 'Planned: see every connected service in one list and revoke any connection at any time.',
-                flowTitle: 'Sign-in flow (planned)', flow1: 'Choose "Sign in with Sennin Account" on the connected service', flow2: 'Review what will be shared on the Sennin Account screen and allow it', flow3: 'Return to the service and finish signing in',
-                devTitle: 'For developers', devD: 'If you would like to connect your service with Sennin Account, please contact us. We will share launch timing and connection terms as development progresses.', devBtn: 'Ask about integration',
-                newsTag1: 'Terms update', news1D: 'Clarified the no-user-management (trust-based) policy and the suspension criteria for external leaks.', newsTag2: 'New feature', news2D: 'You can now send images in chat. External reposting is also clearly prohibited.', newsTag3: 'Release', news3T: 'sorachat launched', news3D: 'Started providing sorachat, a school chat site.', news3D2: '', newsDate4: 'In development', newsTag4: 'Development', news4T: 'Sennin Account (OAuth 2.0) in development', news4D: 'Developing an account service usable across multiple services.',
-                crEyebrow: 'Creator', crTitle: 'About sennin_sugar', crLead: 'sennin_sugar is an independent developer. We build sorachat as a place for everyday messages and chat, and Sennin Account as an account usable across multiple services.',
-                coName: 'Name', coNameV: 'sennin_sugar / independent developer', coServices: 'Services', coServicesV: 'sorachat (school web chat) / Sennin Account (in development)', coMission: 'Mission', coMissionV: 'Build a place supported by trust and etiquette rather than personal information', coContact: 'Contact', linksTitle: 'Terms and policies',
+                acLead: 'An account service supporting OAuth 2.0. One Sennin Account signs you in to supported services.', acBtnContact: 'Ask about development',
+                acFeatTitle: 'Features', ac1T: 'OAuth 2.0 support', ac1D: 'Supports the industry-standard OAuth 2.0.', ac2T: 'Share only what is needed', ac2D: 'Information shared with connected services is decided per scope, after the user reviews it.', ac3T: 'Manage connections', ac3D: 'See every connected service in one list and revoke any connection at any time.',
+                flowTitle: 'Sign-in flow', flow1: 'Choose "Sign in with Sennin Account" on the connected service', flow2: 'Review what will be shared on the Sennin Account screen and allow it', flow3: 'Return to the service and finish signing in',
+                devTitle: 'For developers', devD: 'If you would like to connect your service with Sennin Account, please contact us. Connection terms are shared when you contact us.', devBtn: 'Ask about integration',
+                newsTag1: 'Terms update', news1D: 'Clarified the no-user-management (trust-based) policy and the suspension criteria for external leaks.', newsTag2: 'New feature', news2D: 'You can now send images in chat. External reposting is also clearly prohibited.', newsTag3: 'Release', news3T: 'sorachat launched', news3D: 'Started providing sorachat, a school chat site.', crEyebrow: 'Creator', crTitle: 'About sennin_sugar', crLead: 'sennin_sugar is an independent developer. We build sorachat as a place for everyday messages and chat, and Sennin Account as an account usable across multiple services.',
+                coName: 'Name', coNameV: 'sennin_sugar / independent developer', coServices: 'Services', coServicesV: 'sorachat (school web chat) / Sennin Account (OAuth 2.0 supported)', coMission: 'Mission', coMissionV: 'Build a place supported by trust and etiquette rather than personal information', coContact: 'Contact', linksTitle: 'Terms and policies',
                 ctEyebrow: 'Contact', ctTitle: 'Questions or bug reports', ctLead: 'For bug reports, questions, reports of external leaks or nuisance, or integration inquiries for Sennin Account, please use the email address below or the sorachat username.', cMailLabel: 'Email', cMailDesc: 'Use this if you cannot log in or want to send screenshots with your report.', cMailBtn: 'Compose email', cCopy: 'Copy', cUserLabel: 'sorachat username', cUserDesc: 'If you are logged in to sorachat, send a direct message to the username "sennin_sugar".', cCopyUser: 'Copy username', cNote: 'Note: This is an independent project, so replies may take some time.',
                 copyright: '© sennin_sugar', copied: ' copied to clipboard', copyFail: 'Copy failed', langToast: 'Display language changed to "{lang}"'
             },
@@ -729,7 +706,7 @@
                 langMenuTitle: '표시 언어 선택', ctaOpen: 'sorachat 열기', more: '자세히 보기',
                 navHome: '홈', navSorachat: 'sorachat', navAccount: '仙人 계정', navNews: '뉴스', navCreator: '제작자 정보', navContact: '문의',
                 titleHome: '홈', titleSorachat: 'sorachat', titleAccount: '仙人 계정', titleNews: '뉴스', titleCreator: '제작자 정보', titleContact: '문의',
-                heroEyebrow: '仙人(sennin_sugar)의 서비스', heroTitle: '이어지기 위한, 간단한 서비스를.', heroSubtitle: '교내 채팅 "sorachat"과 OAuth 2.0을 지원하는 계정 서비스 "仙人 계정"을 개발하고 있습니다.', btnAccount: '仙人 계정 보기',
+                heroEyebrow: 'sennin_sugar의 서비스', heroTitle: '이어지기 위한, 간단한 서비스를.', heroSubtitle: '교내 채팅 "sorachat"과 OAuth 2.0을 지원하는 계정 서비스 "仙人 계정"을 개발하고 있습니다.', btnAccount: '仙人 계정 보기',
                 svcEyebrow: '서비스', svcTitle: '제공 서비스', svcSorachatD: '같은 학교 학생끼리 연락하고, 수다를 떨고, 정보를 나누는 교내 전용 채팅 서비스입니다.', svcAccountD: 'OAuth 2.0을 지원하는 계정 서비스입니다. 하나의 계정으로 지원되는 서비스에 로그인할 수 있도록 합니다.',
                 newsEyebrow: '공지', newsTitle: '뉴스', newsMore: '전체 보기', news1T: '이용약관 v2.1 공개', news2T: 'sorachat에 이미지 업로드 기능 추가',
                 scEyebrow: '서비스 소개', scLead: '같은 학교 학생끼리 연락하고, 수다를 떨고, 정보를 나눌 수 있는 간단한 웹 채팅 서비스입니다. 실명이나 학번은 필요 없고, 최소한의 등록만으로 시작할 수 있습니다.', scFeatTitle: '특징',
@@ -738,13 +715,12 @@
                 howTitle: '이용 방법', step1: '닉네임과 비밀번호로 계정 만들기', step2: '이용약관과 개인정보처리방침에 동의', step3: '채팅방에서 같은 학교 친구와 대화',
                 ruleTitle: '주요 규칙', rule1: 'URL·대화 화면의 외부 공유 금지(위반 시 계정 정지 대상)', rule2: '비방·스팸·사칭 금지', rule3: '자세한 내용은 이용약관과 개인정보처리방침을 확인하세요',
                 linkTerms: '이용약관', linkFaq: '자주 묻는 질문', linkPrivacy: '개인정보처리방침',
-                acBadge: '개발 중', acLead: 'OAuth 2.0을 지원하는 계정 서비스입니다. 하나의 仙人 계정으로 지원되는 서비스에 로그인할 수 있는 것을 목표로 합니다.', acBtnContact: '개발 관련 문의',
-                acFeatTitle: '특징', ac1T: 'OAuth 2.0 지원', ac1D: '업계 표준인 OAuth 2.0 인가 흐름(인가 코드 흐름 + PKCE)을 지원할 예정입니다.', ac2T: '필요한 정보만 공유', ac2D: '연동 서비스에 전달되는 정보는 사용자가 확인한 뒤, 범위(스코프) 단위로 결정됩니다.', ac3T: '연동 관리', ac3D: '연동된 서비스를 한눈에 확인하고 언제든 연동을 해제할 수 있도록 할 예정입니다.',
-                flowTitle: '로그인 흐름 (예정)', flow1: '연동 서비스에서 "仙人 계정으로 로그인" 선택', flow2: '仙人 계정 화면에서 공유 내용을 확인하고 허용', flow3: '서비스로 돌아가 로그인 완료',
-                devTitle: '개발자 여러분께', devD: '仙人 계정과의 연동을 원하시는 서비스는 문의해 주세요. 출시 시기와 연동 조건은 개발 진행에 맞춰 안내하겠습니다.', devBtn: '연동 관련 문의하기',
-                newsTag1: '약관 개정', news1D: '이용자 비관리(신뢰 기반) 방침을 명시하고, 외부 유출 시 계정 정지 기준을 정리했습니다.', newsTag2: '기능 추가', news2D: '채팅에서 이미지를 보낼 수 있게 되었습니다. 외부 재게시 금지도 명확히 했습니다.', newsTag3: '출시', news3T: 'sorachat 출시', news3D: '교내용 채팅 사이트 sorachat 제공을 시작했습니다.', news3D2: '', newsDate4: '개발 중', newsTag4: '개발', news4T: '仙人 계정(OAuth 2.0 지원) 개발 중', news4D: '여러 서비스에서 쓸 수 있는 계정 서비스를 개발하고 있습니다.',
-                crEyebrow: '제작자 정보', crTitle: '仙人(sennin_sugar)에 대해', crLead: '仙人(sennin_sugar)은 개인 개발자입니다. 학생 생활의 가벼운 연락과 잡담을 편하게 나눌 수 있는 공간으로 sorachat을, 여러 서비스에서 쓸 수 있는 계정으로 仙人 계정을 개발하고 있습니다.',
-                coName: '명칭', coNameV: '仙人(sennin_sugar) / 개인 개발자', coServices: '제공 서비스', coServicesV: 'sorachat(교내 웹 채팅) / 仙人 계정(개발 중)', coMission: '이념', coMissionV: '개인정보에 기대지 않고, 신뢰와 매너로 서로 돕는 공간을 만듭니다', coContact: '연락처', linksTitle: '약관·정책',
+                acLead: 'OAuth 2.0을 지원하는 계정 서비스입니다. 하나의 仙人 계정으로 지원되는 서비스에 로그인할 수 있습니다.', acBtnContact: '개발 관련 문의',
+                acFeatTitle: '특징', ac1T: 'OAuth 2.0 지원', ac1D: '업계 표준인 OAuth 2.0을 지원합니다.', ac2T: '필요한 정보만 공유', ac2D: '연동 서비스에 전달되는 정보는 사용자가 확인한 뒤, 범위(스코프) 단위로 결정됩니다.', ac3T: '연동 관리', ac3D: '연동된 서비스를 한눈에 확인하고 언제든 연동을 해제할 수 있습니다.',
+                flowTitle: '로그인 흐름', flow1: '연동 서비스에서 "仙人 계정으로 로그인" 선택', flow2: '仙人 계정 화면에서 공유 내용을 확인하고 허용', flow3: '서비스로 돌아가 로그인 완료',
+                devTitle: '개발자 여러분께', devD: '仙人 계정과의 연동을 원하시는 서비스는 문의해 주세요. 연동 조건은 문의하실 때 안내해 드리겠습니다.', devBtn: '연동 관련 문의하기',
+                newsTag1: '약관 개정', news1D: '이용자 비관리(신뢰 기반) 방침을 명시하고, 외부 유출 시 계정 정지 기준을 정리했습니다.', newsTag2: '기능 추가', news2D: '채팅에서 이미지를 보낼 수 있게 되었습니다. 외부 재게시 금지도 명확히 했습니다.', newsTag3: '출시', news3T: 'sorachat 출시', news3D: '교내용 채팅 사이트 sorachat 제공을 시작했습니다.', crEyebrow: '제작자 정보', crTitle: 'sennin_sugar에 대해', crLead: 'sennin_sugar은 개인 개발자입니다. 학생 생활의 가벼운 연락과 잡담을 편하게 나눌 수 있는 공간으로 sorachat을, 여러 서비스에서 쓸 수 있는 계정으로 仙人 계정을 개발하고 있습니다.',
+                coName: '명칭', coNameV: 'sennin_sugar / 개인 개발자', coServices: '제공 서비스', coServicesV: 'sorachat(교내 웹 채팅) / 仙人 계정(OAuth 2.0 지원)', coMission: '이념', coMissionV: '개인정보에 기대지 않고, 신뢰와 매너로 서로 돕는 공간을 만듭니다', coContact: '연락처', linksTitle: '약관·정책',
                 ctEyebrow: '문의', ctTitle: '질문·오류 신고', ctLead: '오류 신고, 질문, 외부 유출·괴롭힘 신고, 仙人 계정 연동 상담은 아래 이메일 또는 sorachat 내 사용자 이름으로 연락해 주세요.', cMailLabel: '이메일', cMailDesc: '로그인이 안 되거나 스크린샷을 첨부해 신고하고 싶다면 이쪽으로 보내 주세요.', cMailBtn: '이메일 작성', cCopy: '복사', cUserLabel: 'sorachat 사용자 이름', cUserDesc: 'sorachat에 로그인한 분은 다이렉트 메시지로 사용자 이름 "sennin_sugar"에게 연락할 수 있습니다.', cCopyUser: '사용자 이름 복사', cNote: '※ 개인 개발이라 답변에 시간이 걸릴 수 있습니다.',
                 copyright: '© sennin_sugar', copied: '을(를) 클립보드에 복사했습니다', copyFail: '복사에 실패했습니다', langToast: '표시 언어를 "{lang}"(으)로 변경했습니다'
             },
@@ -753,7 +729,7 @@
                 langMenuTitle: '选择显示语言', ctaOpen: '打开 sorachat', more: '了解更多',
                 navHome: '首页', navSorachat: 'sorachat', navAccount: '仙人账户', navNews: '新闻', navCreator: '制作者信息', navContact: '联系我们',
                 titleHome: '首页', titleSorachat: 'sorachat', titleAccount: '仙人账户', titleNews: '新闻', titleCreator: '制作者信息', titleContact: '联系我们',
-                heroEyebrow: '仙人（sennin_sugar）的服务', heroTitle: '让人相连的简洁服务。', heroSubtitle: '我们开发了校内聊天「sorachat」，以及支持 OAuth 2.0 的账户服务「仙人账户」。', btnAccount: '查看仙人账户',
+                heroEyebrow: 'sennin_sugar的服务', heroTitle: '让人相连的简洁服务。', heroSubtitle: '我们开发了校内聊天「sorachat」，以及支持 OAuth 2.0 的账户服务「仙人账户」。', btnAccount: '查看仙人账户',
                 svcEyebrow: '服务', svcTitle: '提供的服务', svcSorachatD: '供同校学生联络、闲聊和交换信息的校内限定聊天服务。', svcAccountD: '支持 OAuth 2.0 的账户服务，让一个账户即可登录支持的服务。',
                 newsEyebrow: '公告', newsTitle: '新闻', newsMore: '查看全部', news1T: '服务条款 v2.1 已发布', news2T: 'sorachat 新增图片上传功能',
                 scEyebrow: '服务介绍', scLead: '供同校学生轻松联络、闲聊和交换信息的简洁网页聊天服务。无需真实姓名或学号，只需最少的注册即可开始。', scFeatTitle: '特点',
@@ -762,13 +738,12 @@
                 howTitle: '使用流程', step1: '用昵称和密码创建账户', step2: '同意服务条款与隐私权政策', step3: '在聊天室与同校伙伴交流',
                 ruleTitle: '主要规则', rule1: '禁止将 URL 或聊天画面分享到外部（违规者将被停用账户）', rule2: '禁止诽谤、垃圾信息与冒充他人', rule3: '详情请查看服务条款与隐私权政策',
                 linkTerms: '服务条款', linkFaq: '常见问题', linkPrivacy: '隐私权政策',
-                acBadge: '开发中', acLead: '支持 OAuth 2.0 的账户服务。目标是让一个仙人账户即可登录支持的服务。', acBtnContact: '开发相关咨询',
-                acFeatTitle: '特点', ac1T: '支持 OAuth 2.0', ac1D: '计划支持业界标准的 OAuth 2.0 授权流程（授权码流程 + PKCE）。', ac2T: '仅共享必要信息', ac2D: '提供给连接服务的信息，将在用户确认后按范围（权限范围）决定。', ac3T: '连接管理', ac3D: '计划提供一览页面，可随时查看并取消与各服务的连接。',
-                flowTitle: '登录流程（计划）', flow1: '在连接的服务中选择「使用仙人账户登录」', flow2: '在仙人账户页面确认共享内容并允许', flow3: '返回服务，完成登录',
-                devTitle: '致开发者', devD: '希望与仙人账户连接的服务，请与我们联系。发布时间与连接条件将随开发进展逐步告知。', devBtn: '咨询连接事宜',
-                newsTag1: '条款修订', news1D: '明确不管理用户（信任基础）的方针，并整理外泄时的账户停用标准。', newsTag2: '功能新增', news2D: '现在可以在聊天中发送图片，同时明确禁止外部转载。', newsTag3: '上线', news3T: 'sorachat 正式上线', news3D: '开始提供校内向聊天网站 sorachat。', news3D2: '', newsDate4: '开发中', newsTag4: '开发', news4T: '仙人账户（支持 OAuth 2.0）开发中', news4D: '正在开发可在多个服务中使用的账户服务。',
-                crEyebrow: '制作者信息', crTitle: '关于仙人（sennin_sugar）', crLead: '仙人（sennin_sugar）是个人开发者。我们开发了让学生轻松进行日常联络和闲聊的 sorachat，以及可在多个服务中使用的账户仙人账户。',
-                coName: '名称', coNameV: '仙人（sennin_sugar）／ 个人开发者', coServices: '提供服务', coServicesV: 'sorachat（校内网页聊天）／ 仙人账户（开发中）', coMission: '理念', coMissionV: '不依赖个人信息，打造由信任与礼仪互相支撑的场所', coContact: '联系方式', linksTitle: '条款与政策',
+                acLead: '支持 OAuth 2.0 的账户服务。可用一个仙人账户登录支持的服务。', acBtnContact: '开发相关咨询',
+                acFeatTitle: '特点', ac1T: '支持 OAuth 2.0', ac1D: '支持业界标准的 OAuth 2.0。', ac2T: '仅共享必要信息', ac2D: '提供给连接服务的信息，将在用户确认后按范围（权限范围）决定。', ac3T: '连接管理', ac3D: '可在一览页面查看，并随时取消与各服务的连接。',
+                flowTitle: '登录流程', flow1: '在连接的服务中选择「使用仙人账户登录」', flow2: '在仙人账户页面确认共享内容并允许', flow3: '返回服务，完成登录',
+                devTitle: '致开发者', devD: '希望与仙人账户连接的服务，请与我们联系。连接条件将在咨询时告知。', devBtn: '咨询连接事宜',
+                newsTag1: '条款修订', news1D: '明确不管理用户（信任基础）的方针，并整理外泄时的账户停用标准。', newsTag2: '功能新增', news2D: '现在可以在聊天中发送图片，同时明确禁止外部转载。', newsTag3: '上线', news3T: 'sorachat 正式上线', news3D: '开始提供校内向聊天网站 sorachat。', crEyebrow: '制作者信息', crTitle: '关于sennin_sugar', crLead: 'sennin_sugar是个人开发者。我们开发了让学生轻松进行日常联络和闲聊的 sorachat，以及可在多个服务中使用的账户仙人账户。',
+                coName: '名称', coNameV: 'sennin_sugar／ 个人开发者', coServices: '提供服务', coServicesV: 'sorachat（校内网页聊天）／ 仙人账户（支持 OAuth 2.0）', coMission: '理念', coMissionV: '不依赖个人信息，打造由信任与礼仪互相支撑的场所', coContact: '联系方式', linksTitle: '条款与政策',
                 ctEyebrow: '联系我们', ctTitle: '咨询与故障报告', ctLead: '故障报告、咨询、外泄或骚扰举报，以及仙人账户的连接咨询，请通过以下邮箱或 sorachat 中的用户名联系我们。', cMailLabel: '邮件', cMailDesc: '无法登录或希望附上截图进行报告时，请发送至此。', cMailBtn: '撰写邮件', cCopy: '复制', cUserLabel: 'sorachat 用户名', cUserDesc: '登录 sorachat 的用户可通过私信联系用户名「sennin_sugar」。', cCopyUser: '复制用户名', cNote: '※ 因为是个人开发，回复可能需要一些时间。',
                 copyright: '© sennin_sugar', copied: '已复制到剪贴板', copyFail: '复制失败', langToast: '显示语言已切换为「{lang}」'
             }
@@ -827,12 +802,13 @@
             document.getElementById('footer-current-lang-label').textContent = lang.label;
             renderLanguageLists();
             if (currentView) updatePageTitle(currentView);
+            refreshDynamic();
             updateTabIndicator(document.querySelector(`#spa-nav-tabs .nav-tab[data-view="${currentView}"]`), true);
         }
 
         function updatePageTitle(view) {
             const key = document.getElementById('view-' + view).dataset.title;
-            document.title = `${t(key)} – 仙人（sennin_sugar）`;
+            document.title = `${t(key)} – sennin_sugar`;
         }
 
         function renderLanguageLists() {
@@ -913,31 +889,257 @@
                 });
         }
 
-        /* View router */
-        function showView(name, animate = true) {
-            if (!VIEWS.includes(name)) name = 'home';
-            if (name === currentView) {
+        /* ===== Extra strings (merged into I18N) ===== */
+        const I18N_EXTRA = {
+            ja: {
+                chooserTitle: '現在利用できるリンク', chooserDesc: '利用したいリンクを選んで「進む」を押してください。', chooserCancel: 'キャンセル', chooserGo: '進む',
+                chooserError: 'リンク一覧を読み込めませんでした。時間をおいて再度お試しください。', chooserEmpty: '現在利用できるリンクはありません。',
+                newsLoadError: 'ニュースを読み込めませんでした。', newsEmpty: 'ニュースはまだありません。', newsBack: 'ニュース一覧に戻る', newsNotFound: 'このニュースは見つかりませんでした。'
+            },
+            en: {
+                chooserTitle: 'Links available now', chooserDesc: 'Choose the link you want and press "Go".', chooserCancel: 'Cancel', chooserGo: 'Go',
+                chooserError: 'Could not load the link list. Please try again later.', chooserEmpty: 'No links are available right now.',
+                newsLoadError: 'Could not load the news.', newsEmpty: 'No news yet.', newsBack: 'Back to news', newsNotFound: 'This news item was not found.'
+            },
+            ko: {
+                chooserTitle: '지금 이용할 수 있는 링크', chooserDesc: '이용할 링크를 고르고 "진행"을 누르세요.', chooserCancel: '취소', chooserGo: '진행',
+                chooserError: '링크 목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.', chooserEmpty: '지금 이용할 수 있는 링크가 없습니다.',
+                newsLoadError: '뉴스를 불러오지 못했습니다.', newsEmpty: '아직 뉴스가 없습니다.', newsBack: '뉴스 목록으로 돌아가기', newsNotFound: '해당 뉴스를 찾을 수 없습니다.'
+            },
+            'zh-CN': {
+                chooserTitle: '当前可用的链接', chooserDesc: '请选择要访问的链接，然后点击「前往」。', chooserCancel: '取消', chooserGo: '前往',
+                chooserError: '无法加载链接列表，请稍后再试。', chooserEmpty: '当前没有可用的链接。',
+                newsLoadError: '无法加载新闻。', newsEmpty: '暂无新闻。', newsBack: '返回新闻列表', newsNotFound: '未找到该新闻。'
+            }
+        };
+        Object.keys(I18N_EXTRA).forEach(l => Object.assign(I18N[l], I18N_EXTRA[l]));
+
+        /* ===== Data loaded from /data/*.json ===== */
+        const DATA = { news: null, newsDetail: null, links: null };
+        let currentRouteKey = null;
+        let currentRouteId = null;
+
+        function pickLang(value) {
+            if (!value) return '';
+            if (typeof value === 'string') return value;
+            return value[currentLangCode] || value.en || value.ja || '';
+        }
+        async function fetchJSON(path) {
+            const res = await fetch(path, { cache: 'no-cache' });
+            if (!res.ok) throw new Error(`${path} ${res.status}`);
+            return res.json();
+        }
+        async function getNews() {
+            if (!DATA.news) DATA.news = await fetchJSON('data/news.json');
+            return DATA.news;
+        }
+        async function getNewsDetail() {
+            if (!DATA.newsDetail) DATA.newsDetail = await fetchJSON('data/newsdetail.json');
+            return DATA.newsDetail;
+        }
+        async function getLinks() {
+            if (!DATA.links) DATA.links = await fetchJSON('data/sorachatlinjk.json');
+            return DATA.links;
+        }
+
+        function makeText(tag, className, text) {
+            const el = document.createElement(tag);
+            el.className = className;
+            el.textContent = text;
+            return el;
+        }
+
+        /* ===== News ===== */
+        function buildNewsItem(item) {
+            const li = document.createElement('li');
+            li.className = 'reveal row-hover';
+            const a = document.createElement('a');
+            a.href = `#news/${encodeURIComponent(item.id)}`;
+            a.className = 'flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6 p-5 sm:p-6';
+            const time = makeText('time', 'text-sm text-google-textSecondary shrink-0 sm:w-28', item.date.replace(/-/g, '.'));
+            time.dateTime = item.date;
+            const body = document.createElement('div');
+            body.className = 'space-y-1 min-w-0';
+            body.append(
+                makeText('span', 'inline-block px-2 py-0.5 rounded-full bg-google-blueLight text-google-blueText text-xs font-medium', pickLang(item.tag)),
+                makeText('h3', 'text-base font-medium text-google-textPrimary', pickLang(item.title)),
+                makeText('p', 'text-sm text-google-textSecondary leading-relaxed', pickLang(item.summary))
+            );
+            a.append(time, body);
+            li.append(a);
+            return li;
+        }
+
+        async function renderNews() {
+            const list = document.getElementById('news-list');
+            const home = document.getElementById('home-news');
+            const status = document.getElementById('news-status');
+            try {
+                const items = await getNews();
+                list.replaceChildren(...items.map(buildNewsItem));
+                home.replaceChildren(...items.slice(0, 2).map(buildNewsItem));
+                status.textContent = items.length ? '' : t('newsEmpty');
+            } catch (e) {
+                list.replaceChildren();
+                home.replaceChildren();
+                status.textContent = t('newsLoadError');
+            }
+            const active = document.querySelector('.view.active');
+            if (active) setupReveal(active);
+        }
+
+        async function renderNewsDetail(id) {
+            const wrap = document.getElementById('newsdetail');
+            try {
+                const [items, details] = await Promise.all([getNews(), getNewsDetail()]);
+                const item = items.find(n => n.id === id);
+                if (!item) {
+                    wrap.replaceChildren(makeText('p', 'text-base text-google-textSecondary', t('newsNotFound')));
+                    return;
+                }
+                const body = (details[id] && details[id].body) || {};
+                const paragraphs = body[currentLangCode] || body.en || body.ja || [];
+
+                const meta = document.createElement('div');
+                meta.className = 'flex items-center gap-3 text-sm text-google-textSecondary';
+                const time = makeText('time', '', item.date.replace(/-/g, '.'));
+                time.dateTime = item.date;
+                meta.append(time, makeText('span', 'inline-block px-2 py-0.5 rounded-full bg-google-blueLight text-google-blueText text-xs font-medium', pickLang(item.tag)));
+
+                const children = [meta, makeText('h1', 'text-3xl sm:text-4xl font-normal text-google-textPrimary tracking-tight leading-[1.25]', pickLang(item.title))];
+                paragraphs.forEach(text => children.push(makeText('p', 'text-base text-google-textPrimary leading-relaxed', text)));
+                wrap.replaceChildren(...children);
+                document.title = `${pickLang(item.title)} – sennin_sugar`;
+            } catch (e) {
+                wrap.replaceChildren(makeText('p', 'text-base text-google-textSecondary', t('newsLoadError')));
+            }
+        }
+
+        function refreshDynamic() {
+            renderNews();
+            if (currentRouteId) renderNewsDetail(currentRouteId);
+        }
+
+        /* ===== "sorachat を開く" link chooser ===== */
+        function wireChooser() {
+            const modal = document.getElementById('chooser-modal');
+            const list = document.getElementById('chooser-list');
+            const status = document.getElementById('chooser-status');
+            const go = document.getElementById('chooser-go');
+            let selected = null;
+
+            const close = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            };
+
+            const select = (btn, link) => {
+                selected = link;
+                list.querySelectorAll('button').forEach(b => {
+                    b.setAttribute('aria-pressed', 'false');
+                    b.classList.remove('border-google-blue', 'bg-google-blueLight/50');
+                });
+                btn.setAttribute('aria-pressed', 'true');
+                btn.classList.add('border-google-blue', 'bg-google-blueLight/50');
+                go.disabled = false;
+            };
+
+            const openChooser = async () => {
+                selected = null;
+                go.disabled = true;
+                list.replaceChildren();
+                status.textContent = '';
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                try {
+                    const links = (await getLinks()).filter(l => l.status === 'available');
+                    if (!links.length) {
+                        status.textContent = t('chooserEmpty');
+                        return;
+                    }
+                    links.forEach(link => {
+                        const li = document.createElement('li');
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.setAttribute('aria-pressed', 'false');
+                        btn.className = 'w-full text-left p-4 rounded-2xl border border-google-border hover:border-google-blue hover:bg-google-surface transition-colors';
+                        btn.append(
+                            makeText('div', 'text-base font-medium text-google-textPrimary', pickLang(link.label)),
+                            makeText('div', 'text-sm text-google-textSecondary mt-0.5', pickLang(link.description)),
+                            makeText('div', 'text-xs text-google-blue mt-1 break-all', link.url)
+                        );
+                        btn.addEventListener('click', () => select(btn, link));
+                        li.append(btn);
+                        list.append(li);
+                    });
+                } catch (e) {
+                    status.textContent = t('chooserError');
+                }
+            };
+
+            document.querySelectorAll('[data-open-sorachat]').forEach(el => {
+                el.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    openChooser();
+                });
+            });
+            document.getElementById('chooser-cancel').addEventListener('click', close);
+            go.addEventListener('click', () => {
+                if (selected) window.open(selected.url, '_blank', 'noopener');
+                close();
+            });
+            modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+        }
+
+        /* ===== Router: supports #home, #sorachat, ..., #news and #news/<id> ===== */
+        function viewFromHash() {
+            return window.location.hash.replace('#', '') || 'home';
+        }
+
+        function parseRoute(hash) {
+            const h = (hash || '').replace('#', '') || 'home';
+            if (h.startsWith('news/')) {
+                return { view: 'news', id: decodeURIComponent(h.slice(5)) };
+            }
+            return { view: VIEWS.includes(h) ? h : 'home', id: null };
+        }
+
+        function showView(hash, animate = true) {
+            const route = parseRoute(hash);
+            const key = route.id ? 'news/' + route.id : route.view;
+            if (key === currentRouteKey) {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
                 return;
             }
-            currentView = name;
-            document.querySelectorAll('.view').forEach(v => {
-                v.classList.toggle('active', v.id === 'view-' + name);
-            });
-            document.querySelectorAll('#spa-nav-tabs .nav-tab').forEach(tab => {
-                const active = tab.dataset.view === name;
-                tab.classList.toggle('active', active);
-                tab.classList.toggle('text-google-textSecondary', !active);
-                if (active) tab.setAttribute('aria-current', 'page'); else tab.removeAttribute('aria-current');
-            });
-            updateTabIndicator(document.querySelector(`#spa-nav-tabs .nav-tab[data-view="${name}"]`), !animate);
-            updatePageTitle(name);
-            window.scrollTo({ top: 0, behavior: 'auto' });
-            requestAnimationFrame(() => setupReveal(document.getElementById('view-' + name)));
-        }
+            const viewChanged = route.view !== currentView;
+            currentRouteKey = key;
+            currentRouteId = route.id;
+            currentView = route.view;
 
-        function viewFromHash() {
-            return window.location.hash.replace('#', '') || 'home';
+            if (viewChanged) {
+                document.querySelectorAll('.view').forEach(v => {
+                    v.classList.toggle('active', v.id === 'view-' + route.view);
+                });
+                document.querySelectorAll('#spa-nav-tabs .nav-tab').forEach(tab => {
+                    const active = tab.dataset.view === route.view;
+                    tab.classList.toggle('active', active);
+                    tab.classList.toggle('text-google-textSecondary', !active);
+                    if (active) tab.setAttribute('aria-current', 'page'); else tab.removeAttribute('aria-current');
+                });
+                updateTabIndicator(document.querySelector(`#spa-nav-tabs .nav-tab[data-view="${route.view}"]`), !animate);
+            }
+
+            if (route.view === 'news') {
+                document.getElementById('news-list-wrap').classList.toggle('hidden', !!route.id);
+                document.getElementById('newsdetail-wrap').classList.toggle('hidden', !route.id);
+                if (route.id) renderNewsDetail(route.id);
+                else renderNews();
+            }
+
+            if (viewChanged || !route.id) updatePageTitle(route.view);
+            window.scrollTo({ top: 0, behavior: 'auto' });
+            if (viewChanged) requestAnimationFrame(() => setupReveal(document.getElementById('view-' + route.view)));
         }
 
         document.addEventListener('DOMContentLoaded', () => {
@@ -1053,6 +1255,7 @@
 
             /* ---- Init ---- */
             markRevealTargets();
+            wireChooser();
             renderLanguageLists();
             applyLanguage('ja');
 
