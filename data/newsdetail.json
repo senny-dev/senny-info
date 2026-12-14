@@ -1,0 +1,46 @@
+{
+  "2026-12-14-terms": {
+    "body": {
+      "ja": [
+        "利用規約を v2.1 に改定し、2026年12月14日から適用しています。",
+        "今回の改定では、sennin_sugar が利用者の身元管理や監視を行わない（信頼ベースで運営する）方針を明記しました。",
+        "外部漏洩（URL やチャット画面の外部共有など）が確認された場合の、アカウント停止の基準も整理しています。",
+        "詳しくは利用規約をご確認ください。"
+      ],
+      "en": [
+        "The Terms of Service have been revised to v2.1 and took effect on December 14, 2026.",
+        "The revision states that sennin_sugar does not manage or monitor users' identities, and operates on trust.",
+        "The criteria for account suspension when an external leak (such as sharing URLs or chat screens outside) is confirmed have also been clarified.",
+        "Please read the Terms of Service for details."
+      ]
+    }
+  },
+  "2026-09-01-image": {
+    "body": {
+      "ja": [
+        "sorachat のチャットで画像を送信できるようになりました。",
+        "画像を含む投稿コンテンツについて、利用規約（v2.0）に規定を追加しています。",
+        "チャット画面や画像の外部への転載は禁止です。"
+      ],
+      "en": [
+        "You can now send images in sorachat chat.",
+        "Rules for posted content, including images, were added to the Terms of Service (v2.0).",
+        "Reposting chat screens or images outside is prohibited."
+      ]
+    }
+  },
+  "2026-04-10-release": {
+    "body": {
+      "ja": [
+        "校内向けチャットサイト sorachat の提供を開始しました。",
+        "校内限定で利用できるチャットサイトです。",
+        "利用にあたっては利用規約への同意が必要です。"
+      ],
+      "en": [
+        "sorachat, a chat site for school use, is now available.",
+        "It can be used only within the school.",
+        "Agreeing to the Terms of Service is required to use it."
+      ]
+    }
+  }
+}
