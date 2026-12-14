@@ -1,0 +1,19 @@
+[
+  {
+    "id": "main",
+    "status": "available",
+    "label": {
+      "ja": "sorachat",
+      "en": "sorachat",
+      "ko": "sorachat",
+      "zh-CN": "sorachat"
+    },
+    "description": {
+      "ja": "現在利用できる sorachat のページです。",
+      "en": "The sorachat page available right now.",
+      "ko": "현재 이용 가능한 sorachat 페이지입니다.",
+      "zh-CN": "当前可用的 sorachat 页面。"
+    },
+    "url": "https://senny-info.onrender.com"
+  }
+]
