@@ -67,7 +67,12 @@ src/
 - 未設定、または `true` の場合はパスワード画面が出ます。
 - Render で使う場合は、Environment Variables に `VITE_SITE_LOCK` = `false` を追加し、再デプロイしてください。
 
-## メニュー
+## メニュー・ページ
+
+- 各メニューにマウスを乗せると、画面全体に大きなパネルが上から降りてきます（スマホはハンバーガーメニュー）。
+- 「現在利用できるURL」は `#links` の個別ページです（`src/pages/LinksPage.tsx`）。データは `public/data/sorachatlinjk.json` です。
+- 画像の代わりに、ロゴを使ったビジュアル（`src/components/Visual.tsx`）を使っています。写真などを入れる場合は `public/` に置いて各ページで読み込んでください。
+- アイコンフォントは使っていません。
 
 - PC：`product`（ホバーで sorachat / sennin account / persol を表示）、`member`（製作者情報）、`news`、`contact`
 - スマホ：ハンバーガーメニュー

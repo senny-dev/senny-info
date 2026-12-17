@@ -3,7 +3,6 @@ import { SITE_PASSWORD } from '@/config';
 import { useI18n } from '@/i18n/LanguageProvider';
 import { rememberUnlocked } from '@/lib/auth';
 import { AmbientBackground } from './AmbientBackground';
-import { Icon } from './Icon';
 import { Brand } from './Logo';
 
 interface PasswordGateProps {
@@ -89,12 +88,12 @@ export function PasswordGate({ onUnlock }: PasswordGateProps) {
                 aria-label={showPassword ? 'パスワードを隠す' : 'パスワードを表示'}
                 className="absolute right-2.5 rounded-full p-2 text-ink-soft transition hover:bg-white hover:text-ink focus:outline-none"
               >
-                <Icon name={showPassword ? 'visibility_off' : 'visibility'} className="block text-[20px]" />
+                {showPassword ? '隠す' : '表示'}
               </button>
             </div>
             {failed && (
               <p className="flex items-center gap-1 px-1 pt-1 text-xs text-coral">
-                <Icon name="error" className="text-[15px]" />
+                
                 <span>{t('gateError')}</span>
               </p>
             )}
@@ -102,7 +101,7 @@ export function PasswordGate({ onUnlock }: PasswordGateProps) {
 
           <button type="submit" className="btn-primary w-full">
             <span>{t('gateBtn')}</span>
-            <Icon name="arrow_forward" className="text-[18px]" />
+            <span aria-hidden="true">→</span>
           </button>
         </form>
       </div>

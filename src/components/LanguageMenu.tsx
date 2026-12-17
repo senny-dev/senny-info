@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { LANGUAGES, translate, useI18n } from '@/i18n/LanguageProvider';
 import type { Lang } from '@/lib/types';
 import { useToast } from './Toast';
-import { Icon } from './Icon';
 
 interface LanguageMenuProps {
   /** メニューを下に開くか（ヘッダー）、上に開くか（フッター） */
@@ -50,9 +49,9 @@ export function LanguageMenu({ placement }: LanguageMenuProps) {
         onClick={() => setOpen((o) => !o)}
         className="inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-white/70 px-3 py-1.5 text-sm font-medium text-ink shadow-sm transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
       >
-        <Icon name="language" className="text-[18px] text-accent" />
+        
         <span className="hidden max-w-[120px] truncate min-[420px]:inline">{current.label}</span>
-        <Icon name="expand_more" className={`text-[18px] text-ink-mute transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
+        <span className={`text-[10px] text-ink-mute transition-transform duration-200 ${open ? 'rotate-180' : ''}`} aria-hidden="true">▼</span>
       </button>
 
       <div
@@ -81,7 +80,7 @@ export function LanguageMenu({ placement }: LanguageMenuProps) {
                   <span className="block truncate">{option.label}</span>
                   <span className={`block truncate text-[11px] ${selected ? 'opacity-80' : 'text-ink-mute'}`}>{option.sub}</span>
                 </span>
-                <Icon name="check" className={`shrink-0 text-[18px] ${selected ? 'text-accent' : 'opacity-0'}`} />
+                <span className={`shrink-0 text-sm ${selected ? 'text-accent' : 'opacity-0'}`} aria-hidden="true">✓</span>
               </button>
             );
           })}

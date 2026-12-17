@@ -1,132 +1,155 @@
 import { useEffect, useState, type CSSProperties } from 'react';
+import { CONTACT_EMAIL, RULES_PATH } from '@/config';
 import { useI18n } from '@/i18n/LanguageProvider';
-import { useRoute, type ViewName } from '@/lib/router';
+import { useAsync } from '@/hooks/useAsync';
 import { useScrollProgress } from '@/hooks/useScrollProgress';
-import { useLinkChooser } from './LinkChooser';
+import { loadNews } from '@/lib/data';
+import { formatDate } from '@/lib/date';
+import { pickText } from '@/lib/localize';
+import { newsHref, useRoute, type ViewName } from '@/lib/router';
 import { LanguageMenu } from './LanguageMenu';
-import { Icon } from './Icon';
 import { Logo } from './Logo';
 
-interface NavChild {
+export interface NavChild {
+  label: string;
+  href: string;
+  desc: string;
+  view?: ViewName;
+}
+export interface NavEntry {
   label: string;
   href: string;
   view: ViewName;
-}
-interface NavEntry {
-  label: string;
-  href?: string;
-  view?: ViewName;
-  children?: NavChild[];
+  children: NavChild[];
 }
 
-/** メニュー（英語表記で固定） */
-export const NAV: NavEntry[] = [
-  {
-    label: 'product',
-    children: [
-      { label: 'sorachat', href: '#sorachat', view: 'sorachat' },
-      { label: 'sennin account', href: '#account', view: 'account' },
-      { label: 'persol', href: '#persol', view: 'persol' },
-    ],
-  },
-  { label: 'member', href: '#creator', view: 'creator' },
-  { label: 'news', href: '#news', view: 'news' },
-  { label: 'contact', href: '#contact', view: 'contact' },
-];
+/** メニュー。項目名は英語で固定。お知らせの一覧は最新3件を自動で入れる */
+function useNav(): NavEntry[] {
+  const { lang } = useI18n();
+  const news = useAsync(loadNews);
+  const latest = news.data ? [...news.data].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3) : [];
+
+  return [
+    {
+      label: 'product',
+      href: '#sorachat',
+      view: 'sorachat',
+      children: [
+        { label: 'sorachat', href: '#sorachat', desc: '校内限定のチャットサービス', view: 'sorachat' },
+        { label: 'sennin account', href: '#account', desc: 'OAuth 2.0 対応のアカウント', view: 'account' },
+        { label: 'persol', href: '#persol', desc: '準備中', view: 'persol' },
+        { label: 'available links', href: '#links', desc: 'sorachat の接続先一覧', view: 'links' },
+      ],
+    },
+    {
+      label: 'member',
+      href: '#creator',
+      view: 'creator',
+      children: [
+        { label: 'creator', href: '#creator', desc: '製作者情報', view: 'creator' },
+        { label: 'terms', href: `${RULES_PATH}#terms`, desc: '利用規約' },
+        { label: 'faq', href: `${RULES_PATH}#overview`, desc: 'よくある質問' },
+        { label: 'privacy', href: `${RULES_PATH}#termsprivacy`, desc: 'プライバシーポリシー' },
+      ],
+    },
+    {
+      label: 'news',
+      href: '#news',
+      view: 'news',
+      children: [
+        { label: 'all news', href: '#news', desc: 'すべてのお知らせ', view: 'news' },
+        ...latest.map((item) => ({
+          label: pickText(item.title, lang),
+          href: newsHref(item.id),
+          desc: formatDate(item.date),
+          view: 'news' as ViewName,
+        })),
+      ],
+    },
+    {
+      label: 'contact',
+      href: '#contact',
+      view: 'contact',
+      children: [
+        { label: 'contact form', href: '#contact', desc: 'お問い合わせページ', view: 'contact' },
+        { label: 'email', href: `mailto:${CONTACT_EMAIL}`, desc: CONTACT_EMAIL },
+      ],
+    },
+  ];
+}
 
 const linkClass = (active: boolean) =>
-  `inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm transition ${
+  `inline-flex whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm transition ${
     active ? 'bg-ink font-medium text-white' : 'text-ink-soft hover:bg-black/5 hover:text-ink'
   }`;
 
-function DesktopItem({ entry, current }: { entry: NavEntry; current: ViewName }) {
-  const [open, setOpen] = useState(false);
-
-  if (!entry.children) {
-    return (
-      <li>
-        <a href={entry.href} aria-current={entry.view === current ? 'page' : undefined} className={linkClass(entry.view === current)}>
-          {entry.label}
-        </a>
-      </li>
-    );
-  }
-
-  const active = entry.children.some((c) => c.view === current);
+/** 大きなパネル：項目にホバーすると、上から下へ降りてくる */
+function MegaPanel({ entry, open }: { entry: NavEntry; open: boolean }) {
   return (
-    <li className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)} onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}>
-      <button type="button" aria-haspopup="true" aria-expanded={open} onClick={() => setOpen((o) => !o)} className={linkClass(active)}>
-        {entry.label}
-        <Icon name="expand_more" className={`text-[18px] transition-transform duration-300 ${open ? 'rotate-180' : ''}`} />
-      </button>
-      {/* ホバーで開く。子要素は1つずつ少しずらしてフェードイン */}
-      <div className={`absolute left-1/2 top-full -translate-x-1/2 pt-3 transition duration-200 ${open ? 'visible' : 'invisible'}`}>
-        <ul className="min-w-[220px] space-y-1 rounded-3xl border border-ink/10 bg-white p-2 shadow-[0_20px_50px_rgba(15,17,21,0.18)]">
+    <div
+      aria-hidden={!open}
+      className={`absolute inset-x-0 top-full hidden px-3 pt-3 transition-[clip-path,opacity] duration-500 ease-out sm:px-6 lg:block ${open ? '' : 'pointer-events-none'}`}
+      style={{ clipPath: open ? 'inset(0 0 0 0)' : 'inset(0 0 100% 0)', opacity: open ? 1 : 0 }}
+    >
+      <div className="mx-auto max-w-[1200px] rounded-[32px] border border-ink/10 bg-white p-8 shadow-[0_30px_60px_rgba(15,17,21,0.18)]">
+        <p className="mb-6 text-xs font-medium uppercase tracking-[0.2em] text-ink-mute">{entry.label}</p>
+        <ul className="grid grid-cols-4 gap-3">
           {entry.children.map((child, i) => (
             <li
-              key={child.href}
-              className={`transition duration-300 ${open ? 'translate-y-0 opacity-100' : '-translate-y-2 opacity-0'}`}
-              style={{ transitionDelay: open ? `${i * 70}ms` : '0ms' }}
+              key={child.href + i}
+              className={`transition duration-500 ${open ? 'translate-y-0 opacity-100' : '-translate-y-8 opacity-0'}`}
+              style={{ transitionDelay: open ? `${120 + i * 80}ms` : '0ms' }}
             >
-              <a
-                href={child.href}
-                aria-current={child.view === current ? 'page' : undefined}
-                className={`block rounded-2xl px-4 py-2.5 text-sm transition ${
-                  child.view === current ? 'bg-accent-light font-medium text-accent-text' : 'text-ink hover:bg-accent-light hover:text-accent-text'
-                }`}
-              >
-                {child.label}
+              <a href={child.href} className="block rounded-2xl p-5 transition hover:bg-accent-light/60">
+                <span className="block text-lg font-medium text-ink">{child.label}</span>
+                <span className="mt-1 block break-keep text-sm text-ink-soft">{child.desc}</span>
               </a>
             </li>
           ))}
         </ul>
       </div>
-    </li>
+    </div>
   );
 }
 
-function MobileMenu({ open, current }: { open: boolean; current: ViewName }) {
-  const [productOpen, setProductOpen] = useState(false);
+function MobileMenu({ open, entries }: { open: boolean; entries: NavEntry[] }) {
+  const [expanded, setExpanded] = useState<number | null>(null);
 
   return (
     <div
-      className={`absolute left-3 right-3 top-full mt-2 origin-top rounded-3xl border border-ink/10 bg-white p-3 text-ink shadow-[0_20px_50px_rgba(15,17,21,0.18)] transition duration-300 sm:left-6 sm:right-6 lg:hidden ${
+      className={`absolute left-3 right-3 top-full mt-2 max-h-[75vh] origin-top overflow-y-auto rounded-3xl border border-ink/10 bg-white p-3 text-ink shadow-[0_20px_50px_rgba(15,17,21,0.18)] transition duration-300 sm:left-6 sm:right-6 lg:hidden ${
         open ? 'visible scale-100 opacity-100' : 'invisible scale-95 opacity-0'
       }`}
     >
       <ul className="space-y-1">
-        {NAV.map((entry, i) => {
-          const itemStyle = {
-            transitionDelay: open ? `${80 + i * 60}ms` : '0ms',
-          };
-          const itemClass = `transition duration-300 ${open ? 'translate-y-0 opacity-100' : '-translate-y-2 opacity-0'}`;
-
-          if (!entry.children) {
-            return (
-              <li key={entry.label} className={itemClass} style={itemStyle}>
-                <a href={entry.href} aria-current={entry.view === current ? 'page' : undefined} className="block rounded-2xl px-4 py-3 text-base font-medium">
-                  {entry.label}
-                </a>
-              </li>
-            );
-          }
+        {entries.map((entry, i) => {
+          const isOpen = expanded === i;
           return (
-            <li key={entry.label} className={itemClass} style={itemStyle}>
+            <li
+              key={entry.label}
+              className={`transition duration-300 ${open ? 'translate-y-0 opacity-100' : '-translate-y-2 opacity-0'}`}
+              style={{ transitionDelay: open ? `${80 + i * 60}ms` : '0ms' }}
+            >
               <button
                 type="button"
-                aria-expanded={productOpen}
-                onClick={() => setProductOpen((o) => !o)}
+                aria-expanded={isOpen}
+                onClick={() => setExpanded(isOpen ? null : i)}
                 className="flex w-full items-center justify-between rounded-2xl px-4 py-3 text-left text-base font-medium"
               >
                 {entry.label}
-                <Icon name="expand_more" className={`transition-transform duration-300 ${productOpen ? 'rotate-180' : ''}`} />
+                <span className={`text-[10px] text-ink-mute transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}>▼</span>
               </button>
-              <div className={`grid transition-all duration-300 ${productOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
-                <ul className="overflow-hidden pl-3">
+              <div className={`grid transition-all duration-300 ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
+                <ul className="overflow-hidden pl-2">
                   {entry.children.map((child, j) => (
-                    <li key={child.href} className={`transition duration-300 ${productOpen ? 'translate-x-0 opacity-100' : '-translate-x-3 opacity-0'}`} style={{ transitionDelay: productOpen ? `${j * 60}ms` : '0ms' }}>
-                      <a href={child.href} className="block rounded-2xl px-4 py-2.5 text-sm text-ink-soft hover:bg-accent-light hover:text-accent-text">
-                        {child.label}
+                    <li
+                      key={child.href + j}
+                      className={`transition duration-300 ${isOpen ? 'translate-x-0 opacity-100' : '-translate-x-3 opacity-0'}`}
+                      style={{ transitionDelay: isOpen ? `${j * 60}ms` : '0ms' }}
+                    >
+                      <a href={child.href} className="block rounded-2xl px-4 py-2.5 hover:bg-accent-light">
+                        <span className="block text-sm font-medium">{child.label}</span>
+                        <span className="block break-keep text-xs text-ink-mute">{child.desc}</span>
                       </a>
                     </li>
                   ))}
@@ -141,18 +164,29 @@ function MobileMenu({ open, current }: { open: boolean; current: ViewName }) {
 }
 
 export function Header() {
-  const { t } = useI18n();
   const route = useRoute();
-  const { open: openSorachat } = useLinkChooser();
+  const entries = useNav();
   const p = useScrollProgress(160);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [hoverIdx, setHoverIdx] = useState<number | null>(null);
+  const [shownIdx, setShownIdx] = useState(0);
 
-  // 画面が変わったらメニューを閉じる
+  // 画面が変わったら開いているメニューを閉じる
   useEffect(() => {
     setMenuOpen(false);
+    setHoverIdx(null);
   }, [route.view]);
 
-  // スクロールで、ヘッダーが縮み、ロゴが回転する
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setHoverIdx(null);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, []);
+
+  // スクロールでヘッダーが縮み、ロゴが回転し、文字が消える
+  const nameHidden = p > 0.5;
   const headerStyle: CSSProperties = { paddingTop: `${12 - 6 * p}px` };
   const barStyle: CSSProperties = {
     height: `${56 - 8 * p}px`,
@@ -162,29 +196,46 @@ export function Header() {
     transform: `rotate(${p * 360}deg) scale(${(1 - 0.2 * p).toFixed(3)})`,
   };
 
+  const megaEntry = entries[shownIdx];
+  const isActive = (entry: NavEntry) => route.view === entry.view || entry.children.some((c) => c.view === route.view);
+
   return (
-    <header className="sticky top-0 z-40 px-3 sm:px-6" style={headerStyle}>
+    <header className="sticky top-0 z-40 px-3 sm:px-6" style={headerStyle} onMouseLeave={() => setHoverIdx(null)}>
       <div className="glass relative mx-auto flex max-w-[1200px] items-center gap-3 rounded-full px-3 sm:px-4" style={barStyle}>
-        <a href="#home" className="flex shrink-0 items-center gap-2 text-ink transition hover:opacity-70" aria-label="sennin lab">
-          <Logo className="h-6 w-6 transition-transform duration-500" style={logoStyle} />
-          <span className="font-brand text-[17px] font-semibold tracking-tight" style={{ opacity: 1 - 0.4 * p }}>
+        <a href="#home" aria-label="sennin lab" className="flex shrink-0 items-center gap-2 text-ink transition hover:opacity-70">
+          <Logo className="h-6 w-6 shrink-0 transition-transform duration-500" style={logoStyle} />
+          <span
+            className={`overflow-hidden whitespace-nowrap font-brand text-[17px] font-semibold tracking-tight transition-all duration-500 ease-out ${
+              nameHidden ? 'max-w-0 -translate-x-3 opacity-0' : 'max-w-[160px] translate-x-0 opacity-100'
+            }`}
+          >
             sennin lab
           </span>
         </a>
 
         <nav aria-label="main" className="hidden flex-1 justify-center lg:flex">
           <ul className="flex items-center gap-1">
-            {NAV.map((entry) => (
-              <DesktopItem key={entry.label} entry={entry} current={route.view} />
+            {entries.map((entry, i) => (
+              <li
+                key={entry.label}
+                onMouseEnter={() => {
+                  setShownIdx(i);
+                  setHoverIdx(i);
+                }}
+                onFocus={() => {
+                  setShownIdx(i);
+                  setHoverIdx(i);
+                }}
+              >
+                <a href={entry.href} aria-current={isActive(entry) ? 'page' : undefined} className={linkClass(isActive(entry))}>
+                  {entry.label}
+                </a>
+              </li>
             ))}
           </ul>
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          <button type="button" onClick={openSorachat} className="btn-primary hidden !py-2 px-4 lg:inline-flex">
-            <Icon name="forum" className="text-[18px]" />
-            <span>{t('ctaOpen')}</span>
-          </button>
           <LanguageMenu placement="down" />
           <button
             type="button"
@@ -199,8 +250,10 @@ export function Header() {
           </button>
         </div>
 
-        <MobileMenu open={menuOpen} current={route.view} />
+        <MobileMenu open={menuOpen} entries={entries} />
       </div>
+
+      <MegaPanel entry={megaEntry} open={hoverIdx !== null} />
     </header>
   );
 }

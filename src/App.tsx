@@ -2,7 +2,6 @@ import { useEffect, useState, type ComponentType } from 'react';
 import { AmbientBackground } from './components/AmbientBackground';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
-import { LinkChooserProvider } from './components/LinkChooser';
 import { PasswordGate } from './components/PasswordGate';
 import { useI18n, type MessageKey } from './i18n/LanguageProvider';
 import { isUnlocked } from './lib/auth';
@@ -15,6 +14,7 @@ import { NewsPage } from './pages/NewsPage';
 import { CreatorPage } from './pages/CreatorPage';
 import { ContactPage } from './pages/ContactPage';
 import { PersolPage } from './pages/PersolPage';
+import { LinksPage } from './pages/LinksPage';
 
 /** 画面（#ハッシュ）と対応するページ。ページを追加するときはここに1行足すだけです。 */
 const PAGES: Record<ViewName, ComponentType> = {
@@ -25,6 +25,7 @@ const PAGES: Record<ViewName, ComponentType> = {
   creator: CreatorPage,
   contact: ContactPage,
   persol: PersolPage,
+  links: LinksPage,
 };
 
 const VIEW_TITLE: Record<ViewName, MessageKey> = {
@@ -35,6 +36,7 @@ const VIEW_TITLE: Record<ViewName, MessageKey> = {
   creator: 'titleCreator',
   contact: 'titleContact',
   persol: 'titlePersol',
+  links: 'titleLinks',
 };
 
 function Site() {
@@ -53,7 +55,7 @@ function Site() {
   }, [viewTitle]);
 
   return (
-    <LinkChooserProvider>
+    <>
       <AmbientBackground />
       <div className="flex min-h-screen flex-col">
         <Header />
@@ -65,7 +67,7 @@ function Site() {
         </main>
         <Footer />
       </div>
-    </LinkChooserProvider>
+    </>
   );
 }
 

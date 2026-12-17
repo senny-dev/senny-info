@@ -8,11 +8,7 @@
     "langMenuTitle": "表示言語を選択",
     "ctaOpen": "sorachat を開く",
     "more": "詳しく見る",
-    "navSorachat": "sorachat",
     "navAccount": "仙人アカウント",
-    "navNews": "ニュース",
-    "navCreator": "製作者情報",
-    "navContact": "お問い合わせ",
     "titleHome": "ホーム",
     "titleSorachat": "sorachat",
     "titleAccount": "仙人アカウント",
@@ -99,7 +95,6 @@
     "langToast": "表示言語を「{lang}」に切り替えました",
     "chooserTitle": "現在利用できるリンク",
     "chooserDesc": "利用したいリンクを選んで「進む」を押してください。",
-    "chooserCancel": "キャンセル",
     "chooserGo": "進む",
     "chooserError": "リンク一覧を読み込めませんでした。時間をおいて再度お試しください。",
     "chooserEmpty": "現在利用できるリンクはありません。",
@@ -113,7 +108,8 @@
     "readMore": "続きを読む",
     "acBadge": "OAuth 2.0 対応",
     "titlePersol": "persol",
-    "persolLead": "persol のページは準備中です。公開までしばらくお待ちください。"
+    "persolLead": "persol のページは準備中です。公開までしばらくお待ちください。",
+    "titleLinks": "利用できるリンク"
   },
   "en": {
     "gateTitle": "Access restricted",
@@ -124,11 +120,7 @@
     "langMenuTitle": "Select display language",
     "ctaOpen": "Open sorachat",
     "more": "Learn more",
-    "navSorachat": "sorachat",
     "navAccount": "Sennin Account",
-    "navNews": "News",
-    "navCreator": "Creator",
-    "navContact": "Contact",
     "titleHome": "Home",
     "titleSorachat": "sorachat",
     "titleAccount": "Sennin Account",
@@ -215,7 +207,6 @@
     "langToast": "Display language changed to \"{lang}\"",
     "chooserTitle": "Links available now",
     "chooserDesc": "Choose the link you want and press \"Go\".",
-    "chooserCancel": "Cancel",
     "chooserGo": "Go",
     "chooserError": "Could not load the link list. Please try again later.",
     "chooserEmpty": "No links are available right now.",
@@ -229,7 +220,8 @@
     "readMore": "Read more",
     "acBadge": "OAuth 2.0 supported",
     "titlePersol": "persol",
-    "persolLead": "The persol page is coming soon. Please wait for the release."
+    "persolLead": "The persol page is coming soon. Please wait for the release.",
+    "titleLinks": "Available links"
   },
   "ko": {
     "gateTitle": "접근 제한 중",
@@ -240,11 +232,7 @@
     "langMenuTitle": "표시 언어 선택",
     "ctaOpen": "sorachat 열기",
     "more": "자세히 보기",
-    "navSorachat": "sorachat",
     "navAccount": "仙人 계정",
-    "navNews": "뉴스",
-    "navCreator": "제작자 정보",
-    "navContact": "문의",
     "titleHome": "홈",
     "titleSorachat": "sorachat",
     "titleAccount": "仙人 계정",
@@ -331,7 +319,6 @@
     "langToast": "표시 언어를 \"{lang}\"(으)로 변경했습니다",
     "chooserTitle": "지금 이용할 수 있는 링크",
     "chooserDesc": "이용할 링크를 고르고 \"진행\"을 누르세요.",
-    "chooserCancel": "취소",
     "chooserGo": "진행",
     "chooserError": "링크 목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.",
     "chooserEmpty": "지금 이용할 수 있는 링크가 없습니다.",
@@ -345,7 +332,8 @@
     "readMore": "자세히 읽기",
     "acBadge": "OAuth 2.0 지원",
     "titlePersol": "persol",
-    "persolLead": "persol 페이지는 준비 중입니다. 공개를 기다려 주세요."
+    "persolLead": "persol 페이지는 준비 중입니다. 공개를 기다려 주세요.",
+    "titleLinks": "이용 가능한 링크"
   },
   "zh-CN": {
     "gateTitle": "访问受限",
@@ -356,11 +344,7 @@
     "langMenuTitle": "选择显示语言",
     "ctaOpen": "打开 sorachat",
     "more": "了解更多",
-    "navSorachat": "sorachat",
     "navAccount": "仙人账户",
-    "navNews": "新闻",
-    "navCreator": "制作者信息",
-    "navContact": "联系我们",
     "titleHome": "首页",
     "titleSorachat": "sorachat",
     "titleAccount": "仙人账户",
@@ -447,7 +431,6 @@
     "langToast": "显示语言已切换为「{lang}」",
     "chooserTitle": "当前可用的链接",
     "chooserDesc": "请选择要访问的链接，然后点击「前往」。",
-    "chooserCancel": "取消",
     "chooserGo": "前往",
     "chooserError": "无法加载链接列表，请稍后再试。",
     "chooserEmpty": "当前没有可用的链接。",
@@ -461,6 +444,7 @@
     "readMore": "阅读全文",
     "acBadge": "OAuth 2.0 支持",
     "titlePersol": "persol",
-    "persolLead": "persol 页面准备中，敬请期待。"
+    "persolLead": "persol 页面准备中，敬请期待。",
+    "titleLinks": "可用链接"
   }
 }

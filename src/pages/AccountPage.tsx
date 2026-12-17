@@ -1,5 +1,4 @@
 import { useI18n } from '@/i18n/LanguageProvider';
-import { Icon } from '@/components/Icon';
 import { PageHeader } from '@/components/PageHeader';
 import { FeatureCard, StepCard } from '@/components/Cards';
 import { Reveal } from '@/components/Reveal';
@@ -12,7 +11,7 @@ export function AccountPage() {
       <PageHeader
         eyebrow={
           <span className="chip">
-            <Icon name="key" className="text-[15px]" />
+            
             {t('acBadge')}
           </span>
         }
@@ -21,7 +20,7 @@ export function AccountPage() {
         actions={
           <a href="#contact" className="btn-primary">
             {t('acBtnContact')}
-            <Icon name="arrow_forward" className="text-[18px]" />
+            <span aria-hidden="true">→</span>
           </a>
         }
       />
@@ -32,17 +31,17 @@ export function AccountPage() {
         </Reveal>
         <div className="grid gap-4 sm:grid-cols-3">
           <Reveal>
-            <FeatureCard icon="key" tone="blue" title={t('ac1T')}>
+            <FeatureCard title={t('ac1T')}>
               {t('ac1D')}
             </FeatureCard>
           </Reveal>
           <Reveal delay={100}>
-            <FeatureCard icon="tune" tone="green" title={t('ac2T')}>
+            <FeatureCard title={t('ac2T')}>
               {t('ac2D')}
             </FeatureCard>
           </Reveal>
           <Reveal delay={200}>
-            <FeatureCard icon="manage_accounts" tone="red" title={t('ac3T')}>
+            <FeatureCard title={t('ac3T')}>
               {t('ac3D')}
             </FeatureCard>
           </Reveal>
@@ -66,7 +65,7 @@ export function AccountPage() {
           <p className="text-sm leading-relaxed text-ink-soft sm:text-base">{t('devD')}</p>
           <a href="#contact" className="inline-flex items-center gap-1.5 pt-1 text-sm font-medium text-accent-text hover:underline">
             {t('devBtn')}
-            <Icon name="arrow_forward" className="text-[16px]" />
+            <span aria-hidden="true">→</span>
           </a>
         </section>
       </Reveal>

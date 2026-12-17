@@ -5,7 +5,6 @@ import { formatDate, isRecent } from '@/lib/date';
 import { newsHref } from '@/lib/router';
 import { pickText } from '@/lib/localize';
 import type { NewsItem } from '@/lib/types';
-import { Icon } from './Icon';
 
 /** 新しい順に並べ替え */
 export function sortNewest(items: NewsItem[]): NewsItem[] {
@@ -49,7 +48,7 @@ export function NewsFeatured({ item }: { item: NewsItem }) {
       </div>
       <span className="relative inline-flex items-center gap-1.5 text-sm font-medium text-accent-text">
         {t('readMore')}
-        <Icon name="arrow_forward" className="text-[18px] transition duration-300 group-hover:translate-x-1" />
+        <span aria-hidden="true">→</span>
       </span>
     </a>
   );
@@ -62,7 +61,7 @@ export function NewsRow({ item }: { item: NewsItem }) {
     <a href={newsHref(item.id)} className="glass glass-hover block space-y-2.5 p-5">
       <NewsMeta item={item} />
       <h3 className="text-base font-medium leading-snug text-ink">{pickText(item.title, lang)}</h3>
-      <p className="line-clamp-2 text-sm leading-relaxed text-ink-soft">{pickText(item.summary, lang)}</p>
+      <p className="text-sm leading-relaxed text-ink-soft">{pickText(item.summary, lang)}</p>
     </a>
   );
 }

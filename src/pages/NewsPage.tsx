@@ -4,7 +4,6 @@ import { useAsync } from '@/hooks/useAsync';
 import { loadNews, loadNewsDetails } from '@/lib/data';
 import { pickParagraphs, pickText } from '@/lib/localize';
 import { useRoute } from '@/lib/router';
-import { Icon } from '@/components/Icon';
 import { PageHeader } from '@/components/PageHeader';
 import { NewsMeta, NewsRow, StatusBox, sortNewest } from '@/components/NewsParts';
 import { Reveal } from '@/components/Reveal';
@@ -61,7 +60,7 @@ function NewsDetail({ id }: { id: string }) {
   return (
     <div className="mx-auto w-full max-w-[860px] space-y-8 px-4 pb-16 pt-8 sm:px-6 lg:pt-12">
       <a href="#news" className="btn-glass !py-2">
-        <Icon name="arrow_back" className="text-[18px]" />
+        <span aria-hidden="true">←</span>
         {t('newsBack')}
       </a>
 
