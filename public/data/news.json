@@ -1,0 +1,68 @@
+[
+  {
+    "id": "2026-12-14-terms",
+    "date": "2026-12-14",
+    "tag": {
+      "ja": "規約改定",
+      "en": "Terms update",
+      "ko": "약관 개정",
+      "zh-CN": "条款修订"
+    },
+    "title": {
+      "ja": "利用規約 v2.1 を公開しました",
+      "en": "Terms of Service v2.1 published",
+      "ko": "이용약관 v2.1 공개",
+      "zh-CN": "服务条款 v2.1 已发布"
+    },
+    "summary": {
+      "ja": "利用者非管理（信頼ベース）の方針を明記し、外部漏洩時のアカウント停止基準を整理しました。",
+      "en": "Clarified the trust-based policy with no user management, and the account suspension criteria for external leaks.",
+      "ko": "이용자 비관리(신뢰 기반) 방침을 명시하고, 외부 유출 시 계정 정지 기준을 정리했습니다.",
+      "zh-CN": "明确了不管理用户（信任基础）的方针，并整理了外泄时的账户停用标准。"
+    }
+  },
+  {
+    "id": "2026-09-01-image",
+    "date": "2026-09-01",
+    "tag": {
+      "ja": "機能追加",
+      "en": "New feature",
+      "ko": "기능 추가",
+      "zh-CN": "功能新增"
+    },
+    "title": {
+      "ja": "sorachat に画像アップロード機能を追加しました",
+      "en": "Image upload added to sorachat",
+      "ko": "sorachat에 이미지 업로드 기능 추가",
+      "zh-CN": "sorachat 新增图片上传功能"
+    },
+    "summary": {
+      "ja": "チャットに画像を送れるようになりました。外部への転載禁止も明確化しています。",
+      "en": "You can now send images in chat. External reposting is also clearly prohibited.",
+      "ko": "채팅에서 이미지를 보낼 수 있게 되었습니다. 외부 재게시 금지도 명확히 했습니다.",
+      "zh-CN": "现在可以在聊天中发送图片，同时明确禁止外部转载。"
+    }
+  },
+  {
+    "id": "2026-04-10-release",
+    "date": "2026-04-10",
+    "tag": {
+      "ja": "リリース",
+      "en": "Release",
+      "ko": "출시",
+      "zh-CN": "上线"
+    },
+    "title": {
+      "ja": "sorachat を公開しました",
+      "en": "sorachat launched",
+      "ko": "sorachat 출시",
+      "zh-CN": "sorachat 正式上线"
+    },
+    "summary": {
+      "ja": "校内向けチャットサイト sorachat の提供を開始しました。",
+      "en": "Started providing sorachat, a chat site for school use.",
+      "ko": "교내용 채팅 사이트 sorachat 제공을 시작했습니다.",
+      "zh-CN": "开始提供校内向聊天网站 sorachat。"
+    }
+  }
+]

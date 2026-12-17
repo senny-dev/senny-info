@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply min-h-screen bg-[#eef2f8] font-sans text-ink antialiased;
+    font-feature-settings: 'palt';
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: #d2e3fc;
+    color: #1967d2;
+  }
+  :focus-visible {
+    outline: 2px solid #1a73e8;
+    outline-offset: 2px;
+  }
+}
+
+/* ==========================================================================
+   Components (glass system)
+   色や影を変えたいときは tailwind.config.js の theme と、ここだけを編集します。
+   ========================================================================== */
+@layer components {
+  /* ガラス：通常のカード */
+  .glass {
+    @apply rounded-3xl border border-white/70 bg-white/60 shadow-glass backdrop-blur-2xl backdrop-saturate-150;
+  }
+  /* ガラス：強調したいカード */
+  .glass-strong {
+    @apply rounded-3xl border border-white/80 bg-white/75 shadow-glass-lg backdrop-blur-2xl backdrop-saturate-150;
+  }
+  /* ホバーで浮き上がる */
+  .glass-hover {
+    @apply transition duration-300 hover:-translate-y-1 hover:border-white hover:shadow-glass-lg;
+  }
+  /* 小さなラベル（chip） */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-white/70 px-3 py-1 text-xs font-medium tracking-wide text-accent-text shadow-sm backdrop-blur-xl;
+  }
+  /* 主ボタン（黒のピル型） */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:bg-black hover:shadow-glass-lg active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  /* 副ボタン（ガラスのピル型） */
+  .btn-glass {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/80 bg-white/60 px-5 py-2.5 text-sm font-medium text-ink shadow-sm backdrop-blur-xl transition duration-200 hover:-translate-y-0.5 hover:bg-white/90 hover:shadow-glass active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60;
+  }
+  .h-section {
+    @apply text-2xl font-medium tracking-tight text-ink sm:text-[32px] sm:leading-tight;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  /* スクロールで現れる要素 */
+  .reveal {
+    @apply translate-y-6 opacity-0 transition duration-700 ease-out;
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal-in {
+    @apply translate-y-0 opacity-100;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
