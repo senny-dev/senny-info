@@ -1,11 +1,14 @@
+import type { CSSProperties } from 'react';
+
 interface LogoProps {
   className?: string;
+  style?: CSSProperties;
 }
 
 /** sennin lab のロゴマーク（currentColor で色を継承） */
-export function Logo({ className = '' }: LogoProps) {
+export function Logo({ className = '', style }: LogoProps) {
   return (
-    <svg viewBox="0 0 200 200" className={className} fill="none" aria-hidden="true">
+    <svg viewBox="0 0 200 200" className={className} style={style} fill="none" aria-hidden="true">
       <path
         d="M100 15 L166 53 L166 91 L100 129 L34 91 L34 53 L100 15 M100 85 L166 123 L166 147 L100 185 L34 147 L34 109"
         stroke="currentColor"

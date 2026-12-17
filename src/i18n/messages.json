@@ -8,7 +8,6 @@
     "langMenuTitle": "表示言語を選択",
     "ctaOpen": "sorachat を開く",
     "more": "詳しく見る",
-    "navHome": "ホーム",
     "navSorachat": "sorachat",
     "navAccount": "仙人アカウント",
     "navNews": "ニュース",
@@ -20,7 +19,6 @@
     "titleNews": "ニュース",
     "titleCreator": "製作者情報",
     "titleContact": "お問い合わせ",
-    "heroEyebrow": "sennin labのサービス",
     "heroTitle": "つながるための、シンプルなサービスを。",
     "heroSubtitle": "校内チャット「sorachat」と、OAuth 2.0 に対応したアカウントサービス「仙人アカウント」を開発しています。",
     "btnAccount": "仙人アカウントを見る",
@@ -113,7 +111,9 @@
     "trendTitle": "今のお知らせ",
     "newBadge": "NEW",
     "readMore": "続きを読む",
-    "acBadge": "OAuth 2.0 対応"
+    "acBadge": "OAuth 2.0 対応",
+    "titlePersol": "persol",
+    "persolLead": "persol のページは準備中です。公開までしばらくお待ちください。"
   },
   "en": {
     "gateTitle": "Access restricted",
@@ -124,7 +124,6 @@
     "langMenuTitle": "Select display language",
     "ctaOpen": "Open sorachat",
     "more": "Learn more",
-    "navHome": "Home",
     "navSorachat": "sorachat",
     "navAccount": "Sennin Account",
     "navNews": "News",
@@ -136,7 +135,6 @@
     "titleNews": "News",
     "titleCreator": "Creator",
     "titleContact": "Contact",
-    "heroEyebrow": "Services by sennin lab",
     "heroTitle": "Simple services to keep you connected.",
     "heroSubtitle": "We develop the school chat \"sorachat\" and \"Sennin Account\", an account service supporting OAuth 2.0.",
     "btnAccount": "See Sennin Account",
@@ -229,7 +227,9 @@
     "trendTitle": "Latest announcements",
     "newBadge": "NEW",
     "readMore": "Read more",
-    "acBadge": "OAuth 2.0 supported"
+    "acBadge": "OAuth 2.0 supported",
+    "titlePersol": "persol",
+    "persolLead": "The persol page is coming soon. Please wait for the release."
   },
   "ko": {
     "gateTitle": "접근 제한 중",
@@ -240,7 +240,6 @@
     "langMenuTitle": "표시 언어 선택",
     "ctaOpen": "sorachat 열기",
     "more": "자세히 보기",
-    "navHome": "홈",
     "navSorachat": "sorachat",
     "navAccount": "仙人 계정",
     "navNews": "뉴스",
@@ -252,7 +251,6 @@
     "titleNews": "뉴스",
     "titleCreator": "제작자 정보",
     "titleContact": "문의",
-    "heroEyebrow": "sennin lab의 서비스",
     "heroTitle": "이어지기 위한, 간단한 서비스를.",
     "heroSubtitle": "교내 채팅 \"sorachat\"과 OAuth 2.0을 지원하는 계정 서비스 \"仙人 계정\"을 개발하고 있습니다.",
     "btnAccount": "仙人 계정 보기",
@@ -345,7 +343,9 @@
     "trendTitle": "지금의 공지",
     "newBadge": "NEW",
     "readMore": "자세히 읽기",
-    "acBadge": "OAuth 2.0 지원"
+    "acBadge": "OAuth 2.0 지원",
+    "titlePersol": "persol",
+    "persolLead": "persol 페이지는 준비 중입니다. 공개를 기다려 주세요."
   },
   "zh-CN": {
     "gateTitle": "访问受限",
@@ -356,7 +356,6 @@
     "langMenuTitle": "选择显示语言",
     "ctaOpen": "打开 sorachat",
     "more": "了解更多",
-    "navHome": "首页",
     "navSorachat": "sorachat",
     "navAccount": "仙人账户",
     "navNews": "新闻",
@@ -368,7 +367,6 @@
     "titleNews": "新闻",
     "titleCreator": "制作者信息",
     "titleContact": "联系我们",
-    "heroEyebrow": "sennin lab的服务",
     "heroTitle": "让人相连的简洁服务。",
     "heroSubtitle": "我们开发了校内聊天「sorachat」，以及支持 OAuth 2.0 的账户服务「仙人账户」。",
     "btnAccount": "查看仙人账户",
@@ -461,6 +459,8 @@
     "trendTitle": "最新公告",
     "newBadge": "NEW",
     "readMore": "阅读全文",
-    "acBadge": "OAuth 2.0 支持"
+    "acBadge": "OAuth 2.0 支持",
+    "titlePersol": "persol",
+    "persolLead": "persol 页面准备中，敬请期待。"
   }
 }

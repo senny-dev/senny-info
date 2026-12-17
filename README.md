@@ -60,3 +60,16 @@ src/
 - フォント（Noto Sans JP など）とアイコン（Material Symbols）は Google Fonts から読み込みます。
 - 利用規約のリンク先は `rule.html` です。元のコードは `/rules.html` を指していたため、
   `src/config.ts` の `RULES_PATH` を `/rule.html` に変更しています（ファイル名に合わせた修正）。
+
+## パスワード画面のオン／オフ（環境変数）
+
+- `.env` に `VITE_SITE_LOCK=false` と書くと、パスワード画面が出なくなります（ビルド時に反映されます）。
+- 未設定、または `true` の場合はパスワード画面が出ます。
+- Render で使う場合は、Environment Variables に `VITE_SITE_LOCK` = `false` を追加し、再デプロイしてください。
+
+## メニュー
+
+- PC：`product`（ホバーで sorachat / sennin account / persol を表示）、`member`（製作者情報）、`news`、`contact`
+- スマホ：ハンバーガーメニュー
+- メニューの文字は `src/components/Header.tsx` の `NAV` で変更できます。
+- `persol` のページは準備中の仮ページです（`src/pages/PersolPage.tsx`）。

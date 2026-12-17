@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 
 /** ハッシュ（#home, #news/<id> など）で切り替える画面 */
-export const VIEWS = ['home', 'sorachat', 'account', 'news', 'creator', 'contact'] as const;
+export const VIEWS = ['home', 'sorachat', 'account', 'news', 'creator', 'contact', 'persol'] as const;
 export type ViewName = (typeof VIEWS)[number];
 
 export interface Route {

@@ -5,6 +5,11 @@
 /** 閲覧用パスワード（クライアント側のみの簡易ロックです） */
 export const SITE_PASSWORD = 'sorachat';
 
+/**
+ * パスワード画面を出すか。.env で VITE_SITE_LOCK=false にすると無効になります（ビルド時に反映）。
+ */
+export const LOCK_ENABLED = import.meta.env.VITE_SITE_LOCK !== 'false';
+
 /** 解除状態を保存する sessionStorage のキー */
 export const AUTH_STORAGE_KEY = 'senny_home_unlocked_v1';
 

@@ -58,7 +58,7 @@ export function LanguageMenu({ placement }: LanguageMenuProps) {
       <div
         role="listbox"
         aria-label={t('langMenuTitle')}
-        className={`glass-strong absolute right-0 z-50 w-64 max-w-[calc(100vw-24px)] p-2 transition duration-200 ${
+        className={`absolute right-0 z-50 w-64 max-w-[calc(100vw-24px)] rounded-3xl border border-ink/10 bg-white p-2 text-ink shadow-[0_20px_50px_rgba(15,17,21,0.18)] transition duration-200 ${
           placement === 'down' ? 'top-full mt-2 origin-top-right' : 'bottom-full mb-2 origin-bottom-right'
         } ${open ? 'visible scale-100 opacity-100' : 'invisible scale-95 opacity-0'}`}
       >

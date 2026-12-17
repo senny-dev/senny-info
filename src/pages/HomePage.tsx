@@ -72,7 +72,6 @@ export function HomePage() {
       {/* 2. ヒーロー */}
       <section className="text-center">
         <Reveal className="mx-auto flex flex-col items-center gap-6">
-          <span className="chip">{t('heroEyebrow')}</span>
           <h1 className="break-keep mx-auto max-w-[900px] text-[38px] font-medium leading-[1.12] tracking-[-0.035em] text-ink sm:text-6xl lg:text-[64px]">
             {t('heroTitle')}
           </h1>

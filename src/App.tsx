@@ -6,6 +6,7 @@ import { LinkChooserProvider } from './components/LinkChooser';
 import { PasswordGate } from './components/PasswordGate';
 import { useI18n, type MessageKey } from './i18n/LanguageProvider';
 import { isUnlocked } from './lib/auth';
+import { LOCK_ENABLED } from './config';
 import { useRoute, type ViewName } from './lib/router';
 import { HomePage } from './pages/HomePage';
 import { SorachatPage } from './pages/SorachatPage';
@@ -13,6 +14,7 @@ import { AccountPage } from './pages/AccountPage';
 import { NewsPage } from './pages/NewsPage';
 import { CreatorPage } from './pages/CreatorPage';
 import { ContactPage } from './pages/ContactPage';
+import { PersolPage } from './pages/PersolPage';
 
 /** 画面（#ハッシュ）と対応するページ。ページを追加するときはここに1行足すだけです。 */
 const PAGES: Record<ViewName, ComponentType> = {
@@ -22,6 +24,7 @@ const PAGES: Record<ViewName, ComponentType> = {
   news: NewsPage,
   creator: CreatorPage,
   contact: ContactPage,
+  persol: PersolPage,
 };
 
 const VIEW_TITLE: Record<ViewName, MessageKey> = {
@@ -31,6 +34,7 @@ const VIEW_TITLE: Record<ViewName, MessageKey> = {
   news: 'titleNews',
   creator: 'titleCreator',
   contact: 'titleContact',
+  persol: 'titlePersol',
 };
 
 function Site() {
@@ -66,7 +70,7 @@ function Site() {
 }
 
 export default function App() {
-  const [unlocked, setUnlocked] = useState(isUnlocked);
+  const [unlocked, setUnlocked] = useState(() => !LOCK_ENABLED || isUnlocked());
 
   // 未解除のときはサイトの中身を描画しない
   return unlocked ? <Site /> : <PasswordGate onUnlock={() => setUnlocked(true)} />;
