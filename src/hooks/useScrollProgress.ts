@@ -1,15 +1,29 @@
 import { useEffect, useState } from 'react';
 
-/** 0（先頭）〜 1（range px スクロール済み）の進み具合 */
-export function useScrollProgress(range = 160): number {
-  const [progress, setProgress] = useState(0);
+/**
+ * スクロール位置が threshold(px) を超えたかどうかだけを返す。
+ * 値が変わったときだけ再描画するので、スクロール中のカクつきを防ぐ。
+ */
+export function useScrolledPast(threshold: number): boolean {
+  const [past, setPast] = useState(() => window.scrollY > threshold);
 
   useEffect(() => {
-    const update = () => setProgress(Math.min(window.scrollY / range, 1));
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const next = window.scrollY > threshold;
+      setPast((prev) => (prev === next ? prev : next));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
     update();
-    window.addEventListener('scroll', update, { passive: true });
-    return () => window.removeEventListener('scroll', update);
-  }, [range]);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [threshold]);
 
-  return progress;
+  return past;
 }

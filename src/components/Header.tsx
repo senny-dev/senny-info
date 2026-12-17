@@ -1,8 +1,8 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useState } from 'react';
 import { CONTACT_EMAIL, RULES_PATH } from '@/config';
 import { useI18n } from '@/i18n/LanguageProvider';
 import { useAsync } from '@/hooks/useAsync';
-import { useScrollProgress } from '@/hooks/useScrollProgress';
+import { useScrolledPast } from '@/hooks/useScrollProgress';
 import { loadNews } from '@/lib/data';
 import { formatDate } from '@/lib/date';
 import { pickText } from '@/lib/localize';
@@ -36,7 +36,7 @@ function useNav(): NavEntry[] {
       view: 'sorachat',
       children: [
         { label: 'sorachat', href: '#sorachat', desc: '校内限定のチャットサービス', view: 'sorachat' },
-        { label: 'sennin account', href: '#account', desc: 'OAuth 2.0 対応のアカウント', view: 'account' },
+        { label: 'sennin account', href: '#account', desc: '一つのアカウントでログイン', view: 'account' },
         { label: 'persol', href: '#persol', desc: '準備中', view: 'persol' },
         { label: 'available links', href: '#links', desc: 'sorachat の接続先一覧', view: 'links' },
       ],
@@ -166,7 +166,7 @@ function MobileMenu({ open, entries }: { open: boolean; entries: NavEntry[] }) {
 export function Header() {
   const route = useRoute();
   const entries = useNav();
-  const p = useScrollProgress(160);
+  const scrolled = useScrolledPast(8);
   const [menuOpen, setMenuOpen] = useState(false);
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
   const [shownIdx, setShownIdx] = useState(0);
@@ -185,28 +185,22 @@ export function Header() {
     return () => document.removeEventListener('keydown', onKey);
   }, []);
 
-  // スクロールでヘッダーが縮み、ロゴが回転し、文字が消える
-  const nameHidden = p > 0.5;
-  const headerStyle: CSSProperties = { paddingTop: `${12 - 6 * p}px` };
-  const barStyle: CSSProperties = {
-    height: `${56 - 8 * p}px`,
-    backgroundColor: `rgba(255,255,255,${(0.6 + 0.3 * p).toFixed(2)})`,
-  };
-  const logoStyle: CSSProperties = {
-    transform: `rotate(${p * 360}deg) scale(${(1 - 0.2 * p).toFixed(3)})`,
-  };
+  // ヘッダーの高さを CSS 変数にも入れる（ページ見出しの吸着位置と揃えるため）
+  useEffect(() => {
+    document.documentElement.style.setProperty('--header-h', scrolled ? '54px' : '68px');
+  }, [scrolled]);
 
   const megaEntry = entries[shownIdx];
   const isActive = (entry: NavEntry) => route.view === entry.view || entry.children.some((c) => c.view === route.view);
 
   return (
-    <header className="sticky top-0 z-40 px-3 sm:px-6" style={headerStyle} onMouseLeave={() => setHoverIdx(null)}>
-      <div className="glass relative mx-auto flex max-w-[1200px] items-center gap-3 rounded-full px-3 sm:px-4" style={barStyle}>
+    <header className={`sticky top-0 z-40 px-3 transition-[padding] duration-300 sm:px-6 ${scrolled ? 'pt-1.5' : 'pt-3'}`} onMouseLeave={() => setHoverIdx(null)}>
+      <div className={`glass relative mx-auto flex max-w-[1200px] items-center gap-3 rounded-full px-3 transition-[height,background-color] duration-300 sm:px-4 ${scrolled ? 'h-12 !bg-white/90' : 'h-14'}`}>
         <a href="#home" aria-label="sennin lab" className="flex shrink-0 items-center gap-2 text-ink transition hover:opacity-70">
-          <Logo className="h-6 w-6 shrink-0 transition-transform duration-500" style={logoStyle} />
+          <Logo className={`h-6 w-6 shrink-0 transition-transform duration-500 ${scrolled ? 'rotate-[360deg] scale-90' : ''}`} />
           <span
             className={`overflow-hidden whitespace-nowrap font-brand text-[17px] font-semibold tracking-tight transition-all duration-500 ease-out ${
-              nameHidden ? 'max-w-0 -translate-x-3 opacity-0' : 'max-w-[160px] translate-x-0 opacity-100'
+              scrolled ? 'max-w-0 -translate-x-3 opacity-0' : 'max-w-[160px] translate-x-0 opacity-100'
             }`}
           >
             sennin lab

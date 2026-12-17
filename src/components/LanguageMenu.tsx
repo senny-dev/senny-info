@@ -63,7 +63,6 @@ export function LanguageMenu({ placement }: LanguageMenuProps) {
           placement === 'down' ? 'top-full mt-2 origin-top-right' : 'bottom-full mb-2 origin-bottom-right'
         } ${open ? 'visible scale-100 opacity-100' : 'invisible scale-95 opacity-0'}`}
       >
-        <div className="px-3 py-1.5 text-[11px] font-medium uppercase tracking-wider text-ink-mute">{t('langMenuTitle')}</div>
         <div className="max-h-72 space-y-0.5 overflow-y-auto">
           {LANGUAGES.map((option) => {
             const selected = option.code === lang;

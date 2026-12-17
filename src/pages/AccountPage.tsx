@@ -10,12 +10,7 @@ export function AccountPage() {
   return (
     <div className="mx-auto w-full max-w-[1200px] space-y-16 px-4 pb-16 pt-8 sm:px-6 lg:px-8 lg:pt-12">
       <PageHeader
-        eyebrow={
-          <span className="chip">
-            
-            {t('acBadge')}
-          </span>
-        }
+        eyebrow={null}
         title={t('navAccount')}
         lead={t('acLead')}
         visual={<AccountVisual />}
@@ -31,18 +26,13 @@ export function AccountPage() {
         <Reveal>
           <h2 className="h-section">{t('acFeatTitle')}</h2>
         </Reveal>
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2">
           <Reveal>
-            <FeatureCard title={t('ac1T')}>
-              {t('ac1D')}
-            </FeatureCard>
-          </Reveal>
-          <Reveal delay={100}>
             <FeatureCard title={t('ac2T')}>
               {t('ac2D')}
             </FeatureCard>
           </Reveal>
-          <Reveal delay={200}>
+          <Reveal delay={100}>
             <FeatureCard title={t('ac3T')}>
               {t('ac3D')}
             </FeatureCard>

@@ -1,7 +1,6 @@
 import { RULES_PATH } from '@/config';
 import { useI18n } from '@/i18n/LanguageProvider';
 import { useAsync } from '@/hooks/useAsync';
-import { ServiceCard, type Tone } from '@/components/Cards';
 import { loadNews } from '@/lib/data';
 import { Reveal } from '@/components/Reveal';
 import { NewsFeatured, NewsRow, StatusBox, sortNewest } from '@/components/NewsParts';
@@ -12,12 +11,6 @@ import { NewsFeatured, NewsRow, StatusBox, sortNewest } from '@/components/NewsP
 export function HomePage() {
   const { t } = useI18n();
   const news = useAsync(loadNews);
-
-  const services: { icon: string; tone: Tone; title: string; href: string; text: string; badge?: string }[] = [
-    { icon: 'forum', tone: 'blue', title: 'sorachat', href: '#sorachat', text: t('svcSorachatD') },
-    { icon: 'account_circle', tone: 'green', title: t('navAccount'), href: '#account', text: t('svcAccountD') },
-    { icon: 'auto_awesome', tone: 'red', title: 'persol', href: '#persol', text: t('persolLead'), badge: t('soon') },
-  ];
 
   const items = news.data ? sortNewest(news.data) : [];
   const [featured, ...others] = items;
@@ -91,33 +84,6 @@ export function HomePage() {
           </div>
         </Reveal>
 
-      </section>
-
-      {/* 3. サービス紹介（スクロールでヘッダーの下に重なって吸着） */}
-      <section className="space-y-8">
-        <Reveal className="space-y-3">
-          <p className="text-sm font-medium text-accent-text">{t('scEyebrow')}</p>
-          <h2 className="h-section">{t('svcTitle')}</h2>
-        </Reveal>
-        <div className="space-y-4">
-          {services.map((service, i) => (
-            <div key={service.title} className="sticky" style={{ top: `${84 + i * 18}px`, zIndex: 10 + i }}>
-              <Reveal delay={i * 80}>
-                <ServiceCard
-                  icon={service.icon}
-                  tone={service.tone}
-                  title={service.title}
-                  href={service.href}
-                  more={t('more')}
-                  badge={service.badge}
-                  className="bg-white"
-                >
-                  {service.text}
-                </ServiceCard>
-              </Reveal>
-            </div>
-          ))}
-        </div>
       </section>
 
       {/* 4. 規約・ポリシー */}
