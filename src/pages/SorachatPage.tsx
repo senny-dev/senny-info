@@ -1,6 +1,7 @@
 import { RULES_PATH } from '@/config';
 import { useI18n } from '@/i18n/LanguageProvider';
 import { PageHeader } from '@/components/PageHeader';
+import { SorachatVisual } from '@/components/Visual';
 import { FeatureCard, StepCard } from '@/components/Cards';
 import { Reveal } from '@/components/Reveal';
 
@@ -19,6 +20,7 @@ export function SorachatPage() {
         eyebrow={t('scEyebrow')}
         title="sorachat"
         lead={t('scLead')}
+        visual={<SorachatVisual />}
         actions={
           <a href="#links" className="btn-primary">
             {t('ctaOpen')}

@@ -102,7 +102,7 @@ function MegaPanel({ entry, open }: { entry: NavEntry; open: boolean }) {
             >
               <a href={child.href} className="block rounded-2xl p-5 transition hover:bg-accent-light/60">
                 <span className="block text-lg font-medium text-ink">{child.label}</span>
-                <span className="mt-1 block break-keep text-sm text-ink-soft">{child.desc}</span>
+                <span className="mt-1 block break-words text-sm text-ink-soft">{child.desc}</span>
               </a>
             </li>
           ))}
@@ -149,7 +149,7 @@ function MobileMenu({ open, entries }: { open: boolean; entries: NavEntry[] }) {
                     >
                       <a href={child.href} className="block rounded-2xl px-4 py-2.5 hover:bg-accent-light">
                         <span className="block text-sm font-medium">{child.label}</span>
-                        <span className="block break-keep text-xs text-ink-mute">{child.desc}</span>
+                        <span className="block break-words text-xs text-ink-mute">{child.desc}</span>
                       </a>
                     </li>
                   ))}

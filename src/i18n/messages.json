@@ -109,7 +109,8 @@
     "acBadge": "OAuth 2.0 対応",
     "titlePersol": "persol",
     "persolLead": "persol のページは準備中です。公開までしばらくお待ちください。",
-    "titleLinks": "利用できるリンク"
+    "titleLinks": "利用できるリンク",
+    "soon": "準備中"
   },
   "en": {
     "gateTitle": "Access restricted",
@@ -221,7 +222,8 @@
     "acBadge": "OAuth 2.0 supported",
     "titlePersol": "persol",
     "persolLead": "The persol page is coming soon. Please wait for the release.",
-    "titleLinks": "Available links"
+    "titleLinks": "Available links",
+    "soon": "Coming soon"
   },
   "ko": {
     "gateTitle": "접근 제한 중",
@@ -333,7 +335,8 @@
     "acBadge": "OAuth 2.0 지원",
     "titlePersol": "persol",
     "persolLead": "persol 페이지는 준비 중입니다. 공개를 기다려 주세요.",
-    "titleLinks": "이용 가능한 링크"
+    "titleLinks": "이용 가능한 링크",
+    "soon": "준비 중"
   },
   "zh-CN": {
     "gateTitle": "访问受限",
@@ -445,6 +448,7 @@
     "acBadge": "OAuth 2.0 支持",
     "titlePersol": "persol",
     "persolLead": "persol 页面准备中，敬请期待。",
-    "titleLinks": "可用链接"
+    "titleLinks": "可用链接",
+    "soon": "准备中"
   }
 }

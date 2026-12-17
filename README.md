@@ -57,7 +57,7 @@ src/
 ## 注意
 
 - パスワード画面はブラウザ側での簡易ロックです。JavaScript を使わずに閲覧できるわけではありません。
-- フォント（Noto Sans JP など）とアイコン（Material Symbols）は Google Fonts から読み込みます。
+- フォント（Noto Sans JP など）は Google Fonts から読み込みます。アイコンフォント（約3.5MB）は同梱のため、初回読み込み後はブラウザにキャッシュされます。
 - 利用規約のリンク先は `rule.html` です。元のコードは `/rules.html` を指していたため、
   `src/config.ts` の `RULES_PATH` を `/rule.html` に変更しています（ファイル名に合わせた修正）。
 
@@ -72,9 +72,15 @@ src/
 - 各メニューにマウスを乗せると、画面全体に大きなパネルが上から降りてきます（スマホはハンバーガーメニュー）。
 - 「現在利用できるURL」は `#links` の個別ページです（`src/pages/LinksPage.tsx`）。データは `public/data/sorachatlinjk.json` です。
 - 画像の代わりに、ロゴを使ったビジュアル（`src/components/Visual.tsx`）を使っています。写真などを入れる場合は `public/` に置いて各ページで読み込んでください。
-- アイコンフォントは使っていません。
+- アイコンは Google Material Symbols を `material-symbols` パッケージ（npm）で同梱しています。ネットに接続できなくても表示されます。
+- 絵文字は使っていません。矢印（→）と言語メニューのアイコンだけです。
 
 - PC：`product`（ホバーで sorachat / sennin account / persol を表示）、`member`（製作者情報）、`news`、`contact`
 - スマホ：ハンバーガーメニュー
 - メニューの文字は `src/components/Header.tsx` の `NAV` で変更できます。
 - `persol` のページは準備中の仮ページです（`src/pages/PersolPage.tsx`）。
+
+## 吸着（スティッキー）のしくみ
+
+- 各ページ上部の見出しカード（`src/components/PageHeader.tsx`）は、スクロールするとヘッダーの下に吸着し、説明文とイラストが畳まれて細いバーになります。
+- ホームのサービス紹介カード（`src/pages/HomePage.tsx`）は、スクロールすると上に重なって残ります。`top` の値（84px と 18px ずつの段差）で位置を調整できます。

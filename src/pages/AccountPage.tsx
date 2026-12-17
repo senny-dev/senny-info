@@ -1,5 +1,6 @@
 import { useI18n } from '@/i18n/LanguageProvider';
 import { PageHeader } from '@/components/PageHeader';
+import { AccountVisual } from '@/components/Visual';
 import { FeatureCard, StepCard } from '@/components/Cards';
 import { Reveal } from '@/components/Reveal';
 
@@ -17,6 +18,7 @@ export function AccountPage() {
         }
         title={t('navAccount')}
         lead={t('acLead')}
+        visual={<AccountVisual />}
         actions={
           <a href="#contact" className="btn-primary">
             {t('acBtnContact')}

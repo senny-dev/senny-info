@@ -1,6 +1,7 @@
 import { RULES_PATH } from '@/config';
 import { useI18n } from '@/i18n/LanguageProvider';
 import { useAsync } from '@/hooks/useAsync';
+import { ServiceCard, type Tone } from '@/components/Cards';
 import { loadNews } from '@/lib/data';
 import { Reveal } from '@/components/Reveal';
 import { NewsFeatured, NewsRow, StatusBox, sortNewest } from '@/components/NewsParts';
@@ -11,6 +12,12 @@ import { NewsFeatured, NewsRow, StatusBox, sortNewest } from '@/components/NewsP
 export function HomePage() {
   const { t } = useI18n();
   const news = useAsync(loadNews);
+
+  const services: { icon: string; tone: Tone; title: string; href: string; text: string; badge?: string }[] = [
+    { icon: 'forum', tone: 'blue', title: 'sorachat', href: '#sorachat', text: t('svcSorachatD') },
+    { icon: 'account_circle', tone: 'green', title: t('navAccount'), href: '#account', text: t('svcAccountD') },
+    { icon: 'auto_awesome', tone: 'red', title: 'persol', href: '#persol', text: t('persolLead'), badge: t('soon') },
+  ];
 
   const items = news.data ? sortNewest(news.data) : [];
   const [featured, ...others] = items;
@@ -69,10 +76,10 @@ export function HomePage() {
       {/* 2. ヒーロー */}
       <section className="text-center">
         <Reveal className="mx-auto flex flex-col items-center gap-6">
-          <h1 className="break-keep mx-auto max-w-[900px] text-[38px] font-medium leading-[1.12] tracking-[-0.035em] text-ink sm:text-6xl lg:text-[64px]">
+          <h1 className="break-words mx-auto max-w-[900px] text-[38px] font-medium leading-[1.12] tracking-[-0.035em] text-ink sm:text-6xl lg:text-[64px]">
             {t('heroTitle')}
           </h1>
-          <p className="break-keep mx-auto max-w-2xl text-base leading-relaxed text-ink-soft sm:text-lg">{t('heroSubtitle')}</p>
+          <p className="break-words mx-auto max-w-2xl text-base leading-relaxed text-ink-soft sm:text-lg">{t('heroSubtitle')}</p>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <a href="#links" className="btn-primary">
               {t('ctaOpen')}
@@ -86,35 +93,30 @@ export function HomePage() {
 
       </section>
 
-      {/* 3. サービス */}
+      {/* 3. サービス紹介（スクロールでヘッダーの下に重なって吸着） */}
       <section className="space-y-8">
-        <Reveal className="space-y-3 text-center">
-          <p className="text-sm font-medium text-accent-text">{t('svcEyebrow')}</p>
+        <Reveal className="space-y-3">
+          <p className="text-sm font-medium text-accent-text">{t('scEyebrow')}</p>
           <h2 className="h-section">{t('svcTitle')}</h2>
         </Reveal>
-
-        <div className="grid gap-4 md:grid-cols-2">
-          <Reveal>
-            <a href="#sorachat" className="glass-strong glass-hover group flex h-full flex-col gap-5 p-7 sm:p-9">
-              <h3 className="text-2xl font-medium tracking-tight text-ink">sorachat</h3>
-              <p className="flex-1 text-base leading-relaxed text-ink-soft">{t('svcSorachatD')}</p>
-              <span className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-text">
-                {t('more')}
-                <span aria-hidden="true">→</span>
-              </span>
-            </a>
-          </Reveal>
-
-          <Reveal delay={120}>
-            <a href="#account" className="glass-strong glass-hover group flex h-full flex-col gap-5 p-7 sm:p-9">
-              <h3 className="text-2xl font-medium tracking-tight text-ink">{t('navAccount')}</h3>
-              <p className="flex-1 text-base leading-relaxed text-ink-soft">{t('svcAccountD')}</p>
-              <span className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-text">
-                {t('more')}
-                <span aria-hidden="true">→</span>
-              </span>
-            </a>
-          </Reveal>
+        <div className="space-y-4">
+          {services.map((service, i) => (
+            <div key={service.title} className="sticky" style={{ top: `${84 + i * 18}px`, zIndex: 10 + i }}>
+              <Reveal delay={i * 80}>
+                <ServiceCard
+                  icon={service.icon}
+                  tone={service.tone}
+                  title={service.title}
+                  href={service.href}
+                  more={t('more')}
+                  badge={service.badge}
+                  className="bg-white"
+                >
+                  {service.text}
+                </ServiceCard>
+              </Reveal>
+            </div>
+          ))}
         </div>
       </section>
 

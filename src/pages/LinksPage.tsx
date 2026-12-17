@@ -29,7 +29,7 @@ export function LinksPage() {
               <Reveal delay={Math.min(i, 3) * 100}>
                 <article className="glass glass-hover flex h-full flex-col gap-4 p-6 sm:p-7">
                   <h2 className="text-xl font-medium text-ink">{pickText(link.label, lang)}</h2>
-                  <p className="flex-1 break-keep text-sm leading-relaxed text-ink-soft sm:text-base">{pickText(link.description, lang)}</p>
+                  <p className="flex-1 break-words text-sm leading-relaxed text-ink-soft sm:text-base">{pickText(link.description, lang)}</p>
                   <p className="break-all text-xs text-ink-mute">{link.url}</p>
                   <a href={link.url} target="_blank" rel="noopener noreferrer" className="btn-primary self-start">
                     {t('chooserGo')} →
